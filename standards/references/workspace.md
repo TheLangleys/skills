@@ -65,6 +65,16 @@ T3 Code organizes threads by what it calls projects.
 
 Call `ensure-t3-project`, which registers a folder only when no T3 project has it yet. Run it to repair a folder made before the templates did this; its options are in the header of `/usr/local/bin/ensure-t3-project`. A T3 project belongs to the project folder or the repo folder, never to a worktree inside one.
 
+Besides each project folder and repo folder, every workspace has three T3 projects for its own folders, titled `<Workspace> <name>` like a project folder's:
+
+| T3 project | Folder |
+|---|---|
+| `<Workspace> workspace` | `/workspace` |
+| `<Workspace> workflows` | `/workflows/local` |
+| `<Workspace> skills` | `/skills` |
+
+Create a missing one with `ensure-t3-project --workspace <folder> <name>`, such as `ensure-t3-project --workspace /skills skills`.
+
 ## Secrets
 
 Secrets are in OpenBao, and only there. The container reads them through the Wyrwood socket with `bao`. A secret never goes in a file, an environment file, generated configuration or source control. When an application needs a credential, have it fetch the credential from `bao` when it uses it, preferably through its own credential or header helper. The only exception is an application that has no way at all to take a secret from OpenBao, and it needs the operator's agreement.
