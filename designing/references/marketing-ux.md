@@ -25,6 +25,21 @@ A marketing page adopting a larger display register, wider section spacing and e
 - **Use interactive proof where manipulation beats prose.** When a mechanism is clearer tried than described, design an interactive explainer (stepped simulation, parameter sliders, side-by-side comparison) or an adjacent free tool (calculator, grader, playground) that solves a real piece of the visitor's problem.
 - **Write plain, specific copy before choosing visuals.** Draft in the visitor's terms with concrete facts and verb-object button labels. Cut template phrasing, inflated claims and AI writing tells before laying out the page so the visual design serves real words.
 
+## Feel and layout plan before code
+
+Before any CSS, settle what the page must feel like and where everything goes, and write both into `DESIGN.md`. When rendered [alternatives](prototypes.md#alternatives-to-choose-from) are still being judged, each carries its own plan, and only the chosen one's goes into `DESIGN.md`.
+
+1. **The feel.** What a visitor must sense in the first second, the subject that shows it (the food, the room, the product's own interface), big on the first screen, and the cues from the subject's world: its light, materials and colours. The first screen passes the glance test in the [marketing UX standard](../../standards/references/marketing-ux.md#proving-expressive-work) only when the subject carries the feel.
+2. **The layout plan:**
+   - the frame: outer margin, maximum width, columns and gutter, the spacing between sections, and the radius scale;
+   - the type: display and body faces, and every size;
+   - the grounds: which one carries the page, and where brand bands fall;
+   - the sections in order, each a module from the page's set, with its column spans and ground;
+   - how each section stacks on a phone;
+   - three things the page will not do, from the placement the standard rules out.
+
+Check the plan against the [composition rules](../../standards/references/marketing-ux.md#composition) before building. Changing a plan is cheap; moving built sections onto a grid is not.
+
 ## Match ambition to the subject
 
 What earns attention depends on what is being sold:
@@ -50,7 +65,7 @@ Ambitious motion and creative effects have the highest risk of misfiring and can
 
 | Decision | Document |
 |---|---|
-| Surface divergence from the product, display type scale and motion tokens | `DESIGN.md` |
+| Surface divergence from the product, display type scale and motion tokens, the feel and the layout plan | `DESIGN.md` |
 | Conversion flow, narrative beats, interactive proof and authored demo story | `feature` |
 | Rendering/animation mechanism, hydration boundaries, GPU budgets and fallbacks | `technical-design` |
 | A real trade-off, such as adding a WebGL dependency for a hero showcase | `decision-record` |

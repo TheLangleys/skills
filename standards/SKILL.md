@@ -12,7 +12,7 @@ Read the standard for the work at hand:
 - [User documentation](references/user-documentation.md): documentation for users of a product and developers who build on it: audiences, tutorials, how-to guides, reference and explanation, generated reference, published links and interface captures.
 - [Instructions for agents](references/instructions.md): how skills, `AGENTS.md` files and briefs to delegates are written, and which home each kind of instruction belongs in.
 - [Interface](references/interface.md) covers building and reviewing graphical interfaces, including usability, accessibility, states, layout, colour, type, motion, copy and rendered proof.
-- [Marketing UX](references/marketing-ux.md) extends [Interface](references/interface.md) for Persuade and Show web surfaces: expressive motion, choreography, scroll storytelling, creative rendering, budgets, fallbacks and proof.
+- [Marketing UX](references/marketing-ux.md) extends [Interface](references/interface.md) for Persuade and Show web surfaces: composition, expressive motion, choreography, scroll storytelling, creative rendering, budgets, fallbacks and proof.
 - [Terminal](references/terminal.md) covers building and reviewing command-line tools and terminal interfaces, including help, output, exit codes, prompts and keyboard controls.
 - [Stack](references/stack.md): what a website or a web application is built with, and the template it starts from.
 - [Application configuration](references/configuration.md): how published applications load, name, validate and document runtime configuration: files, environment variables, CLI flags, precedence and secret retrieval.
