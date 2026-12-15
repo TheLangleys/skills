@@ -18,7 +18,7 @@ It covers technical design (modules, interfaces, data and state), product design
 | [references/marketing-ux.md](references/marketing-ux.md) | Designs for Persuade and Show marketing websites: surface divergence, proof, the feel and layout plan, ambition and interaction thesis |
 | [references/prototypes.md](references/prototypes.md) | Rendering and comparing interface alternatives for a judge |
 | [references/excalidash-mood-boards.md](references/excalidash-mood-boards.md) | Create mood boards and collect operator diagrams with the ExcaliDash REST API |
-| [scripts/draw-directions.py](scripts/draw-directions.py) | Draws a different design direction for each alternative when nothing sets the look |
+| [scripts/draw-directions.py](scripts/draw-directions.py) | Draws a different design direction for each alternative, over whatever the brief leaves open |
 | [scripts/excalidash-board.py](scripts/excalidash-board.py) | List, read, publish, and add images using a key from OpenBao |
 
 ## Sources

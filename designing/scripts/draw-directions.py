@@ -3,10 +3,12 @@
 
 Each direction gets one value on every axis. No two directions share a value while the axis has
 fresh values; an excluded value returns, and then values repeat, only when it runs out, and the
-output names each such axis. The feel removes values that would fight the subject.
+output names each such axis. The feel removes values that would fight the subject. An axis the
+brief already sets is passed with --fixed and is not drawn.
 
   python3 draw-directions.py --feel food-drink --count 3
   python3 draw-directions.py --feel tech-product --exclude type=neo-grotesk --seed 42
+  python3 draw-directions.py --feel food-drink --fixed imagery --fixed colour
   python3 draw-directions.py --list
 """
 
@@ -222,13 +224,22 @@ def denied_for(feel: str) -> dict[str, set[str]]:
 
 
 def draw(
-    feel: str, count: int, excluded: dict[str, set[str]], rng: random.Random
+    feel: str,
+    count: int,
+    excluded: dict[str, set[str]],
+    rng: random.Random,
+    fixed: frozenset[str] = frozenset(),
 ) -> tuple[list[dict[str, str]], list[str]]:
-    """Return the directions and a note for each axis that ran out of fresh values."""
+    """Return the directions and a note for each axis that ran out of fresh values.
+
+    A fixed axis is set by the brief: it is left out of every direction.
+    """
     denied = denied_for(feel)
     directions: list[dict[str, str]] = [{} for _ in range(count)]
     notes: list[str] = []
     for axis, values in AXES.items():
+        if axis in fixed:
+            continue
         allowed = [v for v in values if v not in denied.get(axis, set())]
         fresh = [v for v in allowed if v not in excluded.get(axis, set())]
         reused = [v for v in allowed if v in excluded.get(axis, set())]
@@ -271,7 +282,17 @@ def main() -> None:
         metavar="AXIS=VALUE",
         help="a value already used or shown; repeat",
     )
-    parser.add_argument("--seed", type=int, help="repeat an earlier draw")
+    parser.add_argument(
+        "--fixed",
+        action="append",
+        default=[],
+        choices=list(AXES),
+        metavar="AXIS",
+        help="an axis the brief already sets, left undrawn; repeat",
+    )
+    parser.add_argument(
+        "--seed", type=int, help="repeat an earlier draw, with the same other options"
+    )
     parser.add_argument(
         "--list", action="store_true", help="print every axis, value and feel, then exit"
     )
@@ -291,14 +312,21 @@ def main() -> None:
         parser.error("--feel is required unless --list is given")
     if args.count < 1:
         parser.error("--count must be at least 1")
+    fixed = frozenset(args.fixed)
+    if fixed == set(AXES):
+        parser.error("every axis is --fixed; there is nothing left to draw")
+    excluded = parse_exclusions(args.exclude)
+    # An exclusion on a fixed axis has nothing to steer: drop it rather than fail.
+    excluded = {axis: values for axis, values in excluded.items() if axis not in fixed}
 
     seed = args.seed if args.seed is not None else random.SystemRandom().randrange(1_000_000)
-    directions, notes = draw(
-        args.feel, args.count, parse_exclusions(args.exclude), random.Random(seed)
-    )
+    directions, notes = draw(args.feel, args.count, excluded, random.Random(seed), fixed)
 
     print(f"Feel: {args.feel}: {FEELS[args.feel][0]}")
-    print(f"Seed: {seed}\n")
+    print(f"Seed: {seed}")
+    if fixed:
+        print(f"Set by the brief, not drawn: {', '.join(a for a in AXES if a in fixed)}")
+    print()
     if notes:
         print("Not distinct on every axis:\n")
         for note in notes:
