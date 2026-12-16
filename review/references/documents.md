@@ -15,4 +15,5 @@ Read this when the work is prose: documentation, a design, a specification, or i
 - **One source:** each contract has one authoritative definition. Other documents link to it or to its generated reference instead of copying it. Published user pages use the generated reference. Two copies of a rule will disagree.
 - **Calibration:** each claim is as strong as its evidence. Each caveat names the decision it affects, or it goes.
 - **Economy:** cut what the reader does not need. A sentence that changes nothing is a cost every reader pays.
+- **Durable content:** repository documents do not carry `TODO` items, remaining-work checklists or backlog work; track open work in issues or tasks instead, as the [repository standard](../../standards/references/repository.md#durable-documentation) requires.
 - **Structure:** it follows the template or standard it is held to, and its headings let a reader find the part they need.

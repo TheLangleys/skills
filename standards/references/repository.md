@@ -30,6 +30,10 @@ Each file has one job, and the files point at each other instead of repeating it
 | `CONTRIBUTING.md` | A person changing it | How to propose a change, set up, and check the change |
 | `AGENTS.md` | Every agent working in it, on every turn | What an agent gets wrong without being told |
 
+## Durable documentation
+
+Checked-in repository documents (`README.md`, `CONTRIBUTING.md`, `AGENTS.md`, `docs/`, and other prose files) describe how the repository works as it stands. They do not hold `TODO` items or backlog work: no literal `TODO` markers, "remaining work" lists, one-time migration checklists, or open items waiting to be done. Putting unfinished work in repository documents lets it go stale and turns product or contributor documentation into a tracker. Track work that still needs to be done in GitHub issues or tasks (see [task-authoring](../../task-authoring/SKILL.md)), not in repository files.
+
 ## README.md
 
 The README is the front door for people. It is often the only file they read, and package registries show it without GitHub's tabs around it.
