@@ -40,3 +40,11 @@ Work that touches any of these is hardened and tested for its failure and abuse 
 - **Decision records are routine.** Write one for each real trade-off, as [designing](../../designing/references/documents.md#decisions-land-where-they-shape-the-work) describes. Reversing a decision that something depends on is an event: a decision record that supersedes the old one, and the design rewritten to match.
 - **Decide migration explicitly.** SemVer makes no compatibility promise below `1.0.0`, so migration is not built by default. When a change would break compatibility with an earlier release, ask the operator whether to support migrating from it, and record the answer either way.
 - **Raise the bar with each minor release.** Every release that is not a patch considers more hardening and more thorough tests. When planning a new minor release, raise with the operator how far to expand the security and testing posture, and record what was decided.
+
+## Findings in 0.x
+
+Across both `Early` and `Pre-stable` (every `0.x` release before `1.0.0`), a review finding is fixed immediately only when its failure path is proven likely under the software's real inputs, callers and scale. Proving that a failure reproduces in a synthetic test or contrived fixture is not enough to require an immediate fix or block acceptance.
+
+- **Defer unlikely edge cases.** When a real defect requires an unlikely input, rare sequence or speculative boundary condition to trigger, record it as a follow-up issue rather than patching it in the change or holding up acceptance.
+- **Keep the always-hardened exceptions.** Work that falls under [Always hardened](#always-hardened), or a failure that loses data or breaks correctness in normal use, is fixed immediately regardless of stage.
+- **Pre-stable raises the bar deliberately.** In `Pre-stable`, broader edge-case handling enters when a minor release's plan or the contract asks for it, not by expanding individual pull requests during review.

@@ -13,11 +13,11 @@ Read this when the work changes source, tests, scripts, configuration or CI. It 
 
 Ask of every change, at every level:
 
-- **Correctness:** wrong logic, missed edge cases (empty, zero, the maximum, a missing field), broken contracts, state left half-written, races between two actors.
+- **Correctness:** wrong logic, broken contracts, state left half-written, races between two actors, and missed edge cases (empty, zero, the maximum, a missing field) that are likely under the code's real inputs and stage ([maturity](../../standards/references/maturity.md#findings-in-0x)).
 - **Failure:** errors swallowed, caught too broadly or turned into success; resources not released on every exit path; work with no bound on size or time.
 - **Security:** input from outside trusted without checks (injection, path traversal, request forgery, unsafe deserialization), authorization checked in the wrong place or not at all, secrets or personal data in logs, errors or commits. Trace each security guarantee the change relies on through every stage that can change authority or expose data.
 - **Fit:** the change follows the patterns the repository already uses, puts responsibility where its neighbours expect it, and does not add a dependency the rest of the code avoids.
-- **Removal:** dead code, flags nothing reads, branches nothing reaches, compatibility shims nobody needs. Less code is a finding worth making.
+- **Removal:** dead code, flags nothing reads, branches nothing reaches, compatibility shims nobody needs, and defensive handling or abstractions for speculative cases the contract does not require. The target is the minimal change that meets the contract; less code is a finding worth making.
 
 Check performance only where the code is hot or the data is large: a query inside a loop, an unbounded read, an allocation on every request.
 

@@ -51,7 +51,7 @@ The task's `risk` sets the lowest level. Raise it when the review shows more ris
 
    Round 1 reads the whole change. Later rounds at `low` and `normal` read what changed since the last round, and at `high` the whole change again. Read more when that change reaches into code you approved. A round after a rebase expected is the exception at every level: it checks what the rebase changed, as below.
 5. **Check how the previous round's findings were settled,** as below.
-6. **Verify each finding before you report it.** A finding is a claim about the work, and it needs the evidence its severity implies. Point at the line, and for P0 and P1 show the failure: a command, a test, a trace. A finding you could not confirm is a `Q`. Verify claims in the proposed fix by the same standard.
+6. **Verify each finding before you report it.** A finding is a claim about the work, and it needs the evidence its severity implies. Point at the line, and for `P0` and `P1` show both the failure (a command, a test, a trace) and the realistic path that makes it likely under actual inputs, callers and scale, calibrated to the repository's stage in the [maturity standard](../standards/references/maturity.md#findings-in-0x). A failure that only triggers under a contrived fixture or unlikely edge case does not block acceptance; rate it `P2` for deferral, especially during `0.x` outside [Always hardened](../standards/references/maturity.md#always-hardened) work. A finding you could not confirm is a `Q`. Verify claims in the proposed fix by the same standard, and keep any proposed fix to the minimal change that meets the contract.
 7. **Decide** the result and deliver it using the surface reference selected in [step 2](#the-round). For a pull request, verify that the verdict is recorded before merging or handing off a completed round.
 8. **Follow [Merge](#merge)** for an accepted change headed for integration.
 9. **Hand off.**
@@ -60,9 +60,9 @@ The task's `risk` sets the lowest level. Raise it when the review shows more ris
 
 | Severity | Meaning | Effect |
 |---|---|---|
-| `P0` | Critical: security hole, data loss, broken correctness | Blocks acceptance |
-| `P1` | High: a logic error, a regression, a soft claim not met, a serious design flaw | Blocks acceptance |
-| `P2` | Medium: a fragile pattern, missing coverage, a maintainability cost | Fixed, or deferred to an issue, before acceptance |
+| `P0` | Critical: security hole, data loss, broken correctness on a real path | Blocks acceptance |
+| `P1` | High: a likely logic error, a regression, a soft claim not met, a serious design flaw | Blocks acceptance |
+| `P2` | Medium: an unlikely edge case, a fragile pattern, missing coverage, a maintainability cost | Fixed, or deferred to an issue, before acceptance |
 | `P3` | Low: naming, style, polish | The executor's choice |
 | `Q` | A question, not a finding | Answered before acceptance |
 
@@ -73,7 +73,8 @@ P1: <problem>. <fix>.
 ```
 
 - Name the exact file, line and symbol. List independently checkable parts of a remedy separately.
-- Give the reason when the risk is not obvious from the line.
+- Give the reason when the risk is not obvious from the line. For `P0` and `P1`, include the realistic path that makes the failure likely in actual use, not just a test that triggers it.
+- Do not ask for code beyond the minimal change that meets the contract.
 - No praise, no hedging outside a `Q`, no "consider refactoring" without a target.
 - A defect the change introduces, worsens or exposes is a finding about what changed. Other inherited defects go in an issue.
 
@@ -83,7 +84,7 @@ Read each original finding and the executor's reply. Check each part of the find
 
 - **Addressed:** the change is at the current head, and its validation covers the finding.
 - **Rejected:** accept the reasoning when its evidence holds. Otherwise say why the finding stands.
-- **Deferred:** accept it when it names the issue, why the finding is outside this task, and the risk that remains. In an epic, also recommend whether the follow-up belongs in the epic or outside it. An escalation decides.
+- **Deferred:** accept it when it names the issue, why the finding is outside this task or why its failure path is not proven likely in real use for the repository's stage ([maturity](../standards/references/maturity.md#findings-in-0x)), and the risk that remains. When an executor defers a `P0` or `P1` on likelihood grounds and the finding did not prove a realistic path (outside [Always hardened](../standards/references/maturity.md#always-hardened) work), downgrade it to `P2` and accept the deferral; otherwise state the realistic path and keep the finding open. In an epic, also recommend whether the follow-up belongs in the epic or outside it. An escalation decides.
 - **Answered:** the answer resolves the question. An answer that exposes a defect becomes a finding.
 
 A fix pushed without a reply is not a reply. Record each verdict in the finding's thread, with the head you checked it at.
