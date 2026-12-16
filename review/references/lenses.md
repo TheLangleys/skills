@@ -13,10 +13,10 @@ Lenses are the most expensive part of a review, so they are reserved for `high`,
    ```text
    You are reviewing <surface> at <head>, read-only, for one question: <the lens's question>.
    The contract it must meet: <task, issue, standard, repository stage, and any agreed trust boundary>.
-   Report each problem with its location, the realistic path that makes it likely in actual use, why it matters, and a severity: P0, P1, P2, P3, or Q for a question. Report nothing outside your question. If you find no problem, say so.
+   Report each problem with its location, why it matters (the requirement or maturity exception it breaks, or the realistic path that makes an edge case likely in actual use), and a severity: P0, P1, P2, P3, or Q for a question. Report nothing outside your question. If you find no problem, say so.
    ```
 
-4. **Treat what comes back as leads.** Verify each one yourself before it becomes a finding, merge duplicates, and drop what you cannot confirm or what is outside the contract. A confirmed lead whose failure path is not proven likely for the repository's stage ([maturity](../../standards/references/maturity.md#findings-in-0x)) is rated `P2` for deferral rather than blocking acceptance. Check the original evidence and recorded decisions before rating a lead.
+4. **Treat what comes back as leads.** Verify each one yourself before it becomes a finding, merge duplicates, and drop what you cannot confirm or what is outside the contract. Apply the same immediate-fix and likelihood rule as the main review ([maturity](../../standards/references/maturity.md#findings-in-0x)): keep demonstrated failures of explicit requirements and maturity immediate-fix exceptions (including [Always hardened](../../standards/references/maturity.md#always-hardened)) as blocking, and rate unproven unlikely edge cases `P2` for deferral. Check the original evidence and recorded decisions before rating a lead.
 5. **Record each lens in the handoff,** with what it found. A lens that failed or returned nothing is `not run`, not "no findings". Retry it once.
 
 ## Catalogue

@@ -22,7 +22,7 @@
 - Rejected
   - {Finding}: {why the change should not be made, with the contract, test or measurement that supports it}
 - Deferred
-  - {Finding}: {the issue raised for it, why it is outside this task or unlikely in real use, and the risk that remains}
+  - {Finding}: {the issue raised for it, why it is outside this task or an unlikely edge case outside the immediate-fix criteria, and the risk that remains}
 - Answered
   - {Question}: {answer, with evidence}
 - Assertions removed or relaxed outside a finding

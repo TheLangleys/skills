@@ -43,8 +43,11 @@ Work that touches any of these is hardened and tested for its failure and abuse 
 
 ## Findings in 0.x
 
-Across both `Early` and `Pre-stable` (every `0.x` release before `1.0.0`), a review finding is fixed immediately only when its failure path is proven likely under the software's real inputs, callers and scale. Proving that a failure reproduces in a synthetic test or contrived fixture is not enough to require an immediate fix or block acceptance.
+Across both `Early` and `Pre-stable` (every `0.x` release before `1.0.0`), the likelihood gate governs extra edge-case handling beyond what the contract explicitly requires. A confirmed failure on an agreed path still blocks acceptance, even when few users exercise it.
 
-- **Defer unlikely edge cases.** When a real defect requires an unlikely input, rare sequence or speculative boundary condition to trigger, record it as a follow-up issue rather than patching it in the change or holding up acceptance.
-- **Keep the always-hardened exceptions.** Work that falls under [Always hardened](#always-hardened), or a failure that loses data or breaks correctness in normal use, is fixed immediately regardless of stage.
+- **Fix immediately when required or proven likely.** Fix a finding in the change when it is any of:
+  - a demonstrated failure of an explicit requirement, Definition of Done item or agreed supported path (such as a migration the operator chose to support);
+  - a failure covered by [Always hardened](#always-hardened), or one that loses data or breaks correctness in normal use;
+  - an additional edge case whose failure path is proven likely under the software's real inputs, callers and scale.
+- **Defer unlikely edge cases.** Proving that an edge case reproduces in a synthetic test or contrived fixture is not enough to require an immediate fix or block acceptance. When a real defect outside the cases above requires an unlikely input, rare sequence or speculative boundary condition to trigger, record it as a follow-up issue rather than patching it in the change or holding up acceptance.
 - **Pre-stable raises the bar deliberately.** In `Pre-stable`, broader edge-case handling enters when a minor release's plan or the contract asks for it, not by expanding individual pull requests during review.

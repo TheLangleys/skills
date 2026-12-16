@@ -13,7 +13,7 @@ Read this when the work changes source, tests, scripts, configuration or CI. It 
 
 Ask of every change, at every level:
 
-- **Correctness:** wrong logic, broken contracts, state left half-written, races between two actors, and missed edge cases (empty, zero, the maximum, a missing field) that are likely under the code's real inputs and stage ([maturity](../../standards/references/maturity.md#findings-in-0x)).
+- **Correctness:** wrong logic, broken contracts or explicit requirements, state left half-written, races between two actors, and missed edge cases (empty, zero, the maximum, a missing field) that are required by the contract, covered by [Always hardened](../../standards/references/maturity.md#always-hardened), or likely under the code's real inputs and stage ([maturity](../../standards/references/maturity.md#findings-in-0x)).
 - **Failure:** errors swallowed, caught too broadly or turned into success; resources not released on every exit path; work with no bound on size or time.
 - **Security:** input from outside trusted without checks (injection, path traversal, request forgery, unsafe deserialization), authorization checked in the wrong place or not at all, secrets or personal data in logs, errors or commits. Trace each security guarantee the change relies on through every stage that can change authority or expose data.
 - **Fit:** the change follows the patterns the repository already uses, puts responsibility where its neighbours expect it, and does not add a dependency the rest of the code avoids.

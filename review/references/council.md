@@ -17,7 +17,7 @@ Give each member the surface and its head, the contract, the level and the [skil
 - **Verify each finding yourself** before it goes on the surface, as you would a lens's. Merge duplicates, and keep the member who raised each.
 - **The verdict is accepted only when every member accepts.** When members disagree on a finding, put both readings in the handoff and decide whether it blocks. When you cannot, escalate as the skill says.
 - **Report a member that did not return** as `not run`. It is not an acceptance.
-- **Keep the scope.** Each round, members find more to want. A finding outside the contract, or not proven likely for the repository's stage ([maturity](../../standards/references/maturity.md#findings-in-0x)), is an issue, not a reason to reject. Holding the council to the contract is your job.
+- **Keep the scope.** Each round, members find more to want. A finding outside the contract, or an extra edge case that does not meet the immediate-fix criteria in the [maturity standard](../../standards/references/maturity.md#findings-in-0x), is an issue, not a reason to reject. Holding the council to the contract is your job.
 
 ## Rounds and scores
 
