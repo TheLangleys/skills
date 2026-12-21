@@ -59,7 +59,8 @@ Prefer an automated check over a review habit ([instructions](instructions.md#ev
 |---|---|
 | Lockfile freshness and reproducibility | CI (`--frozen-lockfile` / `--locked`) |
 | No automerge and weekly lockfile maintenance | Organisation Renovate preset ([`renovate.json`](../assets/repository/renovate.json)) |
-| Update grouping, SHA-pinned actions and image digests | Repository Renovate and package-manager configuration and pull request review (tracked for the organisation preset in [wyrd-company/.github#27](https://github.com/wyrd-company/.github/issues/27)) |
+| Scheduled groups for low-risk updates | Organisation Renovate preset ([`renovate.json`](../assets/repository/renovate.json)) and repository rules for project-specific groups |
+| Full-SHA pins for GitHub Actions and digest pins for container images | Organisation Renovate preset for supported dependencies and pull request review for new pins |
 | Keeping infrastructure applications, `references/` clones and forks current | Renovate, scheduled Dagu workflows, deployment/task checks, or a tracked issue or task |
 | Unused dependencies | `task lint` or scheduled cleanup (`knip`, `cargo-machete`, `deptry`) |
 | Release-note and behavioural review | Pull request review |
