@@ -30,7 +30,7 @@ Size the work, not the order. A small change may need only a frame the operator 
 - [Framing](references/framing.md): to frame an outcome with the operator, before any solution.
 - [Charting](references/charting.md): when the goal is framed and the way to it is not clear.
 - [Documents](references/documents.md): to choose the document a decision belongs in, and where it goes.
-- [Specification definitions](references/specification-definitions.md) for a specification with a raw definition.
+- [Specification definitions](references/specification-definitions.md) for writing or changing a specification.
 - [Converging drafts](references/converging-drafts.md) when several drafts of one design document need to become one.
 - [Technical](references/technical.md): when the design shapes code: modules, interfaces, data structures and state.
 - [Product](references/product.md): when the design shapes what users get: their jobs, who they are, and trade-offs between scope and experience.
