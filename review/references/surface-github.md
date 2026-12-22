@@ -4,12 +4,15 @@
 
 ```bash
 gh pr view $PR -R $REPO --json number,url,isDraft,headRefOid,baseRefName,reviewDecision,statusCheckRollup
+gh pr-artifact list $PR -R $REPO --json number,name,type,commitOid,url
 git fetch origin
 git rev-parse "origin/$TASK_BRANCH" "origin/$BASE"
 git merge-base --is-ancestor "origin/$BASE" "origin/$TASK_BRANCH" && echo base contained
 ```
 
 The pull request's `url` must be on the repository the work targets: the fork, for work meant for upstream. `baseRefName` must be the branch the work is meant to integrate into: the base in the dispatch, the task's, or the default branch for stand-alone work. `headRefOid` must equal the task branch head, and the base must be an ancestor of the branch. Ancestry alone does not show the target: a pull request aimed at the wrong branch can pass it and show a different diff. Record both heads: every comment and verdict applies to that pair.
+
+When the pull request carries [pull request artifacts](../../pr-artifact/SKILL.md), verify that each evidence artifact's `commitOid` matches `$REVIEWED_HEAD` (or inspect earlier commits with `--commit all` and `gh pr-artifact view $PR <number> -R $REPO`). Findings, verdicts and thread replies stay in `gh pr-review`, never in artifacts.
 
 Identify the required hosted checks from the repository's rules and verify each result at the reviewed head. When the rollup is empty or ambiguous, look up check runs and commit statuses for that SHA. Report missing, pending and unsuccessful checks separately from local evidence.
 

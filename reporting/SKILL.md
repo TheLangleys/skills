@@ -54,8 +54,9 @@ Read the reference for the case in front of you:
 Deliver in the thread unless the reader needs the report somewhere else. When it goes elsewhere, use the first channel below that fits, and give the reader the URL:
 
 | The reader needs | Deliver through |
-|---|---|
+| --- | --- |
 | To read it in the thread | Your reply. Use the harness's preview tool for HTML or images when it has one |
+| A report, walkthrough or visual comparison tied to a pull request | A pull request artifact, through the [`pr-artifact` skill](../pr-artifact/SKILL.md) |
 | A link to a static page or deck, outside the thread | [Postplan](references/postplan.md) for a static page, or [Publish a deck](references/postplan.md#publish-a-deck) for a deck |
 | A page that runs code, reads live data from this workspace, or is too large for Postplan | [A page served from this workspace](references/workspace-site.md) |
 | An image, recording or file to embed in GitHub, Postplan or Discord | The [`public-assets` skill](../public-assets/SKILL.md) |

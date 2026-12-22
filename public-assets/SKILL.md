@@ -1,12 +1,12 @@
 ---
 name: public-assets
 description: >
-  Use when you need a public URL for an image, recording or file: evidence for a pull request or issue, media for a report or Postplan page, or an attachment for Discord. Covers the `assets-wyrd-foo` bucket, object paths, uploading with the AWS CLI and checking the public URL. Not for deciding what evidence to collect (`executing`) or how to present it (`reporting`).
+  Use when you need a public URL for an image, recording or file: media linked from a pull request's Markdown or issue, media for a report or Postplan page, or an attachment for Discord. Covers the `assets-wyrd-foo` bucket, object paths, uploading with the AWS CLI and checking the public URL. Not for deciding what evidence to collect (`executing`), publishing Markdown or embedded HTML pull request artifacts or private pull request visual proof (`pr-artifact`), or how to present a report (`reporting`).
 ---
 
 # Public assets
 
-Media goes in the public R2 bucket `assets-wyrd-foo`, through the AWS CLI profile of the same name, and is served at `https://assets.wyrd.foo/<object-path>`. Anyone with the URL can fetch it, so upload only what you would publish: no secrets, tokens, private URLs or local file paths in the file or its name.
+Media goes in the public R2 bucket `assets-wyrd-foo`, through the AWS CLI profile of the same name, and is served at `https://assets.wyrd.foo/<object-path>`. Anyone with the URL can fetch it, so upload only what you would publish: no secrets, tokens, private URLs or local file paths in the file or its name. For structured Markdown or HTML pull request reports—and for private screenshots or short animated GIFs on private pull requests—use the [`pr-artifact` skill](../pr-artifact/SKILL.md) instead.
 
 ## Object paths
 
