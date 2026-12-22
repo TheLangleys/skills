@@ -4,7 +4,7 @@ Read this when configuring or reviewing release cooldowns, install scripts, vuln
 
 ## Supply-chain security
 
-- **Enforce a 3-day release cooldown.** Require newly published package versions to soak for 3 days before Renovate proposes them or a package manager installs them, so fresh account-takeover and typosquatting releases are caught upstream before landing. Set `minimumReleaseAge: 4320` in `pnpm-workspace.yaml` or `exclude-newer = "3 days"` under `[tool.uv]` in `pyproject.toml` to apply the cooldown during dependency resolution and lockfile refreshes. Bypass the cooldown only for an urgent security fix, naming the advisory in the pull request.
+- **Enforce a 3-day release cooldown.** Require newly published package versions to soak for 3 days before Renovate proposes them or a package manager installs them, so fresh account-takeover and typosquatting releases are caught upstream before landing. Set `minimumReleaseAge: 4320` in `pnpm-workspace.yaml` or `exclude-newer = "3 days"` under `[tool.uv]` in `pyproject.toml` to apply the cooldown during dependency resolution and lockfile refreshes. When the package manager's cooldown blocks an urgent security fix, scope the exception to the affected dependency with pnpm's `minimumReleaseAgeExclude` or uv's `exclude-newer-package`. Name the advisory in the pull request.
 - **Disable install lifecycle scripts by default.** In JavaScript and TypeScript repositories, block arbitrary `postinstall` execution (`ignore-scripts=true` or pnpm's `onlyBuiltDependencies` allowlist) and allow only packages that compile native code.
 - **Audit vulnerabilities and licenses in CI.** Run offline license and policy checks (such as `cargo deny` license rules) in `task check`, and run live vulnerability audits (`cargo audit`, `pnpm audit`, `pip-audit`, or `osv-scanner`) in CI when a manifest or lockfile changes and on a scheduled workflow so a newly published advisory does not block unrelated pull requests. When an advisory is unreachable in the repository, record a scoped, time-boxed ignore with the reason and review date rather than suppressing the check globally.
 - **Record third-party licenses for included code or assets.** Any vendored or bundled third-party code or asset carries its license file in `LICENSES/` ([repository](repository.md#license)).
@@ -13,7 +13,7 @@ Read this when configuring or reviewing release cooldowns, install scripts, vuln
 
 | Rule | Enforced by |
 |---|---|
-| 3-day cooldown for Renovate proposals | [Organisation Renovate preset](dependencies.md#configuring-renovate) where release timestamps are available. npm updates require a timestamp, and repositories can require timestamps for other datasources. Vulnerability-alert PRs bypass the cooldown. |
+| 3-day cooldown for Renovate proposals | [Organisation Renovate preset](dependencies.md#configuring-renovate) where release timestamps are available. npm updates require a timestamp, and repositories can require timestamps for other datasources. Vulnerability-alert PRs bypass Renovate's proposal cooldown. The package manager can still enforce its own cooldown during lockfile updates. |
 | 3-day cooldown during dependency resolution | Repository package-manager configuration. For weekly lockfile refreshes, Renovate passes the age limit to npm and Poetry. |
 | Blocked install lifecycle scripts | Repository package-manager configuration (`.npmrc` or `pnpm-workspace.yaml`) |
 | Licenses and dependency policy | `task check` / CI (`cargo deny` and ecosystem policy checks) |

@@ -16,7 +16,7 @@ Read the standard for the work at hand:
 - [Terminal](references/terminal.md) covers building and reviewing command-line tools and terminal interfaces, including help, output, exit codes, prompts and keyboard controls.
 - [Stack](references/stack.md): what a website or a web application is built with, and the template it starts from.
 - [Application configuration](references/configuration.md): how published applications load, name, validate and document runtime configuration: files, environment variables, CLI flags, precedence and secret retrieval.
-- [Dependencies](references/dependencies.md) covers choosing, vetting, vendoring, forking, pinning, updating, reviewing and pruning dependencies and infrastructure software. Asking their maintainers for a change is in [upstream](../upstream/SKILL.md).
+- [Dependencies](references/dependencies.md) covers choosing, vetting, vendoring, forking, pinning, updating, reviewing and pruning dependencies and infrastructure software, and configuring Renovate. Asking their maintainers for a change is in [upstream](../upstream/SKILL.md).
 - [Dependency security](references/dependency-security.md) covers configuring and reviewing release cooldowns, install-script policy, vulnerability and license audits, and their enforcement.
 - [Maturity](references/maturity.md): how much ceremony a change needs at the repository's stage: decision records, migrations, hardening, and the depth of tests and review.
 - [Repository](references/repository.md): what every repository holds, and the templates it starts from: its README, `AGENTS.md`, `CONTRIBUTING.md`, license, automation with Task and Lefthook, configuration and layout, and how a fork is treated.
