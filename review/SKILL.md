@@ -41,8 +41,6 @@ The task's `risk` sets the lowest level. Raise it when the review shows more ris
    - [Review without a pull request](references/surface-evidence.md) when reviewing another approved surface.
 3. **Read the contract.** The issue's goal, the task's Definition of Done, its soft claims and constraints, the handoff, and any previous rounds' findings. The [task-authoring](../task-authoring/SKILL.md) skill says what each part of a task promises.
 
-   Before running checks, inspect their fixture setup for identity and authorization requirements, including Git commits made in disposable repositories. Obtain any required authorization through the applicable workflow. If setup fails, report the failure and what remains unverified; attribute a failure to the change only when the evidence establishes that cause.
-
 4. **Review the work** at its level, with the reference for its kind:
    - [code](references/code.md): source, tests, scripts, configuration, CI.
    - [Code evidence](references/code-evidence.md) when judging or rerunning code proof.
@@ -53,6 +51,8 @@ The task's `risk` sets the lowest level. Raise it when the review shows more ris
    - [Visual review](references/visual.md) when running a Visual lens.
 
    Round 1 reads the whole change. Later rounds at `low` and `normal` read what changed since the last round, and at `high` the whole change again. Read more when that change reaches into code you approved. A round after a rebase expected is the exception at every level: it checks what the rebase changed, as below.
+
+   Before running checks, inspect their fixture setup for identity and authorization requirements, including Git commits made in disposable repositories. Obtain any required authorization through the applicable workflow. If setup fails, report the failure and what remains unverified; attribute a failure to the change only when the evidence establishes that cause.
 5. **Check how the previous round's findings were settled,** as below.
 6. **Verify each finding before you report it.** A finding is a claim about the work, and it needs the evidence its severity implies. Point at the line, and for `P0` and `P1` show the failure (a command, a test, a trace). Unless the finding demonstrates a failure of an explicit requirement or agreed supported path, or falls under an immediate-fix exception in the [maturity standard](../standards/references/maturity.md#findings-in-0x) ([Always hardened](../standards/references/maturity.md#always-hardened), data loss or broken correctness in normal use), also show the realistic path that makes an extra edge case likely under actual inputs, callers and scale. An extra edge case that only triggers under a contrived fixture or unlikely sequence does not block acceptance; rate it `P2` for deferral, especially during `0.x`. A finding you could not confirm is a `Q`. Verify claims in the proposed fix by the same standard, and keep any proposed fix to the minimal change that meets the contract.
 7. **Decide** the result and deliver it using the surface reference selected in [step 2](#the-round). For a pull request, verify that the verdict is recorded before merging or handing off a completed round.

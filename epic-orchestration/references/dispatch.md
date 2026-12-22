@@ -12,6 +12,8 @@ Confirm that any handoff before this one is complete and that the previous agent
 
 Before dispatching a review or recheck, confirm that the task is in `review` with its claim released and that the latest handoff names the live head on the review surface. Ask the reviewer to recheck the task state and head at entry and return a stale dispatch to the pass. Apply the CI gate and queue rules in [Review queue](review-queue.md).
 
+Check fixture identity and authorization requirements before dispatching the review, as [executing](../../executing/SKILL.md#independent-review) directs.
+
 ## The prompt
 
 Dispatch each task to its own agent session, which outlives the pass. Keep the prompt minimal and do not paste the task into it:

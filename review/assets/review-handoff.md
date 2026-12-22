@@ -9,6 +9,7 @@
 - Reviewed head: {sha}
 - Base head: {sha, which any approval was made against}
 - Required checks at the reviewed head: {passed | list outstanding checks | not applicable}
+- Not verified: {checks blocked by setup failures and their causes, or none}
 - Findings: {P0 n, P1 n, P2 n, P3 n, Q n}, {the top concern}
 - Previous round
   - {Finding}: {fixed | still open | rejection accepted | deferral accepted | answered}, {what you checked}
