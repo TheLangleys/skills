@@ -58,7 +58,15 @@ gh pr-review comments reply $PR -R $REPO --thread-id $THREAD_ID --body "Fixed at
 gh pr-review threads resolve $PR -R $REPO --thread-id $THREAD_ID
 ```
 
-Open each reply with its verdict and the head you checked: fixed, still open, rejection accepted, deferral accepted, or answered. Post replies one at a time, waiting for each command to finish before starting the next: concurrent replies can leave comments pending even when the commands succeed. Before handoff, read back every intended reply on its finding thread and confirm its review is submitted, not pending. If a reply is missing or pending, publish it and check again; report any reply you cannot verify as published. Resolve a thread only after you have verified it. If the extension fails, try resolution through the GitHub API under the same identity and read back the thread state. When GitHub denies resolution, keep the published reply and say once in the summary that the threads await the pull request's owner.
+Open each reply with its verdict and the head you checked: fixed, still open, rejection accepted, deferral accepted, or answered. Post replies one at a time, waiting for each command to finish before starting the next: concurrent replies can leave comments pending even when the commands succeed. Resolve a thread only after you have verified the finding is settled. If the extension fails, try resolution through the GitHub API under the same identity and read back the thread state. When GitHub denies resolution, keep the published reply and say once in the summary that the threads await the pull request's owner.
+
+Before handoff, read back each finding thread, including all pages, and confirm every intended reply's own `state` is `SUBMITTED`. A review can be submitted while a reply in it is pending, and `gh pr-review review view` does not show comment state. For each thread, run:
+
+```bash
+GH_REPO="$REPO" gh api graphql --paginate -F id="$THREAD_ID" -f query='query($id:ID!, $endCursor:String){node(id:$id){... on PullRequestReviewThread{comments(first:100, after:$endCursor){pageInfo{hasNextPage endCursor} nodes{id state author{login} body pullRequestReview{id state}}}}}}'
+```
+
+If a reply is missing, check for a pending review before posting it again. If a reply is pending in a review that contains only your round's comments, submit that review and read the thread again. If the pending review contains other work, do not submit it: report the unpublished reply and the pending review to its owner for settlement. Report any reply whose publication you cannot verify.
 
 ### Merge
 
