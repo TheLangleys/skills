@@ -40,6 +40,9 @@ The task's `risk` sets the lowest level. Raise it when the review shows more ris
    - [Security fix](references/surface-security.md) when the fix uses a private advisory.
    - [Review without a pull request](references/surface-evidence.md) when reviewing another approved surface.
 3. **Read the contract.** The issue's goal, the task's Definition of Done, its soft claims and constraints, the handoff, and any previous rounds' findings. The [task-authoring](../task-authoring/SKILL.md) skill says what each part of a task promises.
+
+   Before running checks, inspect their fixture setup for identity and authorization requirements, including Git commits made in disposable repositories. Obtain any required authorization through the applicable workflow. If setup fails, report the failure and what remains unverified; attribute a failure to the change only when the evidence establishes that cause.
+
 4. **Review the work** at its level, with the reference for its kind:
    - [code](references/code.md): source, tests, scripts, configuration, CI.
    - [Code evidence](references/code-evidence.md) when judging or rerunning code proof.

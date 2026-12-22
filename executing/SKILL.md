@@ -176,6 +176,8 @@ Otherwise, use `delegate_task` to dispatch the independent review with handoff. 
 
 In every review brief, including follow-up rounds, explicitly tell the reviewer to read and follow [review](../review/SKILL.md) at the level the task's `risk` sets and submit the round's verdict on the review surface. For a GitHub pull request, ask for the submitted review's URL in the handoff.
 
+Before dispatch, check whether the review's required test fixtures create Git commits or need other identity authorization. Arrange the authorization required by the applicable workflow, or tell the reviewer what is needed and how to obtain it.
+
 The reviewer may ask questions, answer them directly so they can finish their review.
 
 ### Triage review
