@@ -58,7 +58,7 @@ gh pr-review comments reply $PR -R $REPO --thread-id $THREAD_ID --body "Fixed at
 gh pr-review threads resolve $PR -R $REPO --thread-id $THREAD_ID
 ```
 
-Open each reply with its verdict and the head you checked: fixed, still open, rejection accepted, deferral accepted, or answered. Resolve a thread only after you have verified it. If the extension fails, try resolution through the GitHub API under the same identity and read back the thread state. When GitHub denies resolution, keep the published reply and say once in the summary that the threads await the pull request's owner.
+Open each reply with its verdict and the head you checked: fixed, still open, rejection accepted, deferral accepted, or answered. Post replies one at a time, waiting for each command to finish before starting the next: concurrent replies can leave comments pending even when the commands succeed. Before handoff, read back every intended reply on its finding thread and confirm its review is submitted, not pending. If a reply is missing or pending, publish it and check again; report any reply you cannot verify as published. Resolve a thread only after you have verified it. If the extension fails, try resolution through the GitHub API under the same identity and read back the thread state. When GitHub denies resolution, keep the published reply and say once in the summary that the threads await the pull request's owner.
 
 ### Merge
 
