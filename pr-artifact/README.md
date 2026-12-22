@@ -14,7 +14,7 @@ The skill is written in our own words and adapted to workspace GitHub App authen
 
 | Source | License | What the skill drew on |
 | --- | --- | --- |
-| [github/gh-pr-artifact](https://github.com/github/gh-pr-artifact/blob/4d2c0cf4880172b850a69530961169727aa487d0/skills/gh-pr-artifact/SKILL.md) (`skills/gh-pr-artifact/SKILL.md`, commit `4d2c0cf`) | MIT | Command grammar, commit-association rules, name constraints, `GET /user` constraint for name lookups and non-TTY result format. |
+| [github/gh-pr-artifact](https://github.com/github/gh-pr-artifact/blob/4d2c0cffbbb75bebfdbffcadb982317dca84adf9/skills/gh-pr-artifact/SKILL.md) (`skills/gh-pr-artifact/SKILL.md`, commit `4d2c0cf`) | MIT | Command grammar, commit-association rules, name constraints, `GET /user` constraint for name lookups and non-TTY result format. |
 
 Formats and tools the skill uses, rather than drew on:
 
