@@ -42,6 +42,12 @@ Read this when evaluating, adopting, vendoring, forking, pinning, updating, revi
   - compare the old and new versions against representative inputs when existing tests do not pin formatting, error messages or edge cases.
 - **Document consumer-visible effects.** When a dependency update raises a minimum runtime or compiler version, changes documented behaviour or alters an upgrade step, update the repository's documentation and release-note mechanism in the same change.
 
+## Configuring Renovate
+
+- **Check what the repository inherits first.** Before editing the repository's root `renovate.json`, read its `extends` entries and the presets they reference. Check which rules apply to the update in question. If the effective configuration already does what you need, leave it in place.
+- **Put organisation-wide policy in the shared preset.** Use the owning organisation's `.github` repository for rules intended to apply consistently across repositories that inherit the preset. Examples include release cooldowns, full-SHA pins, and queue limits. Check the effect on representative consumers and their overrides before changing the default. The Wyrd Company preset is [`renovate-config.json`](https://github.com/wyrd-company/.github/blob/main/renovate-config.json).
+- **Keep project-specific rules in the repository.** Use the repository's root `renovate.json` for rules tied to its dependencies, tests, or release process. Examples include holding a dependency for runtime compatibility, grouping packages tested together, and scheduling updates around the project's releases. Keep the shared preset in `extends` and scope the local rule to the updates it needs to change.
+
 ## Asking upstream for a change
 
 An issue, comment, discussion or pull request to a project we do not own follows the [upstream skill](../../upstream/SKILL.md).
@@ -58,8 +64,8 @@ Prefer an automated check over a review habit ([instructions](instructions.md#ev
 | Rule | Enforced by |
 |---|---|
 | Lockfile freshness and reproducibility | CI (`--frozen-lockfile` / `--locked`) |
-| No automerge and weekly lockfile maintenance | Organisation Renovate preset ([`renovate.json`](../assets/repository/renovate.json)) |
-| Scheduled groups for low-risk updates | Organisation Renovate preset ([`renovate.json`](../assets/repository/renovate.json)) and repository rules for project-specific groups |
+| No automerge and weekly lockfile maintenance | [Organisation Renovate preset](#configuring-renovate) |
+| Scheduled groups for low-risk updates | [Organisation Renovate preset](#configuring-renovate) and repository rules for project-specific groups |
 | Full-SHA pins for GitHub Actions and digest pins for container images | Organisation Renovate preset for supported dependencies and pull request review for new pins |
 | Keeping infrastructure applications, `references/` clones and forks current | Renovate, scheduled Dagu workflows, deployment/task checks, or a tracked issue or task |
 | Unused dependencies | `task lint` or scheduled cleanup (`knip`, `cargo-machete`, `deptry`) |

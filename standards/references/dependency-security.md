@@ -13,7 +13,7 @@ Read this when configuring or reviewing release cooldowns, install scripts, vuln
 
 | Rule | Enforced by |
 |---|---|
-| 3-day cooldown for Renovate proposals | Organisation Renovate preset ([`renovate.json`](../assets/repository/renovate.json)) where release timestamps are available. npm updates require a timestamp, and repositories can require timestamps for other datasources. Vulnerability-alert PRs bypass the cooldown. |
+| 3-day cooldown for Renovate proposals | [Organisation Renovate preset](dependencies.md#configuring-renovate) where release timestamps are available. npm updates require a timestamp, and repositories can require timestamps for other datasources. Vulnerability-alert PRs bypass the cooldown. |
 | 3-day cooldown during dependency resolution | Repository package-manager configuration. For weekly lockfile refreshes, Renovate passes the age limit to npm and Poetry. |
 | Blocked install lifecycle scripts | Repository package-manager configuration (`.npmrc` or `pnpm-workspace.yaml`) |
 | Licenses and dependency policy | `task check` / CI (`cargo deny` and ecosystem policy checks) |
