@@ -63,10 +63,10 @@ Open each reply with its verdict and the head you checked: fixed, still open, re
 Before handoff, read back each finding thread, including all pages, and confirm every intended reply's own `state` is `SUBMITTED`. A review can be submitted while a reply in it is pending, and `gh pr-review review view` does not show comment state. For each thread, run:
 
 ```bash
-GH_REPO="$REPO" gh api graphql --paginate -F id="$THREAD_ID" -f query='query($id:ID!, $endCursor:String){node(id:$id){... on PullRequestReviewThread{comments(first:100, after:$endCursor){pageInfo{hasNextPage endCursor} nodes{id state author{login} body pullRequestReview{id state}}}}}}'
+GH_REPO="$REPO" gh api graphql --paginate -F id="$THREAD_ID" -f query='query($id:ID!, $endCursor:String){node(id:$id){... on PullRequestReviewThread{comments(first:100, after:$endCursor){pageInfo{hasNextPage endCursor} nodes{id url state author{login} body pullRequestReview{id state}}}}}}'
 ```
 
-If a reply is missing, check for a pending review before posting it again. If a reply is pending in a review that contains only your round's comments, submit that review and read the thread again. If the pending review contains other work, do not submit it: report the unpublished reply and the pending review to its owner for settlement. Report any reply whose publication you cannot verify.
+If a reply is missing, check for a pending review before posting it again. If a reply is in a pending review that contains only your round's comments, submit that review and read the thread again. If your reply is pending but its review is already submitted or absent, save its body, delete that pending comment with the GraphQL `deletePullRequestReviewComment` mutation, and, when no pending review is open, post it again on its own and read the thread again. If a pending review contains other work, do not submit it; seek its owner's help. In the handoff, name each reply that is not published or that you could not verify, with its thread.
 
 ### Merge
 
