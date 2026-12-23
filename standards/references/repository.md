@@ -108,6 +108,8 @@ A repository with nothing else to check still lints its Markdown with [rumdl](ht
 
 **Lefthook runs the git hooks,** from `.config/lefthook.yml`, through [Lefthook](https://lefthook.dev). A hook calls a task, not a raw command.
 
+Linked Git worktrees normally share installed hooks, and `lefthook run` can synchronize them, affecting other worktrees. Use a disposable clone, not a linked worktree, for hook-install checks; for direct checks that must leave shared hooks alone, set `LEFTHOOK_NO_AUTO_INSTALL=1`.
+
 | Hook | Runs |
 |---|---|
 | `pre-commit` | `format`, adding what it changes to the commit, and `lint` |
