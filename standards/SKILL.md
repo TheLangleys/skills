@@ -1,7 +1,7 @@
 ---
 name: standards
 description: >
-  Use when doing or reviewing work that one of our standards covers, to know the rules it is held to. Covers how design documents, documentation for users and developers, and instructions for agents are written, how interfaces are built, what they are built with, how published applications are configured, how much ceremony a change needs at a repository's stage, how dependencies and infrastructure software are evaluated, adopted, pinned, audited, updated and pruned, what every repository holds, and how the workspace environment is configured, including on forks of the workspace repositories. Not for how to do or check the work (`executing`, `review`), or raising an issue or pull request with an outside project (`upstream`).
+  Use when doing or reviewing work that one of our standards covers, to know the rules it is held to. Covers how design documents, documentation for users and developers, and instructions for agents are written, how interfaces are built, what they are built with, how published applications are configured, how much ceremony a change needs at a repository's stage, how dependencies and infrastructure software are evaluated, adopted, pinned, audited, updated and pruned, how Dev Container Features are built, packaged, documented, released and tested across repositories, what every repository holds, and how the workspace environment is configured, including on forks of the workspace repositories. Not for how to do or check the work (`executing`, `review`), or raising an issue or pull request with an outside project (`upstream`).
 ---
 
 A standard is a rule the work is held to. The executor follows it and the reviewer checks it, so both read the same text here instead of each keeping their own copy.
@@ -19,6 +19,7 @@ Read the standard for the work at hand:
 - [Dependencies](references/dependencies.md) covers choosing, vetting, vendoring, forking, pinning, updating, reviewing and pruning dependencies and infrastructure software, and configuring Renovate. Asking their maintainers for a change is in [upstream](../upstream/SKILL.md).
 - [Dependency security](references/dependency-security.md) covers configuring and reviewing release cooldowns, install-script policy, vulnerability and license audits, and their enforcement.
 - [Maturity](references/maturity.md): how much ceremony a change needs at the repository's stage: decision records, migrations, hardening, and the depth of tests and review.
+- [Dev Container Features](references/devcontainer-features.md): how Dev Container Features are structured, validated, supervised with s6-overlay, integrated with Caddy and OpenBao, documented, released and tested in any repository.
 - [Repository](references/repository.md): what every repository holds, and the templates it starts from: its README, `AGENTS.md`, `CONTRIBUTING.md`, license, automation with Task and Lefthook, configuration and layout, and how a fork is treated.
 - [Workspace](references/workspace.md) covers provisioning and configuring the workspace environment, including local extensions, workspaces on forks, where configuration belongs and how it is applied as well as setting up workspace project and repo folders.
 
