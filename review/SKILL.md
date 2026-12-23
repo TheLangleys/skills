@@ -16,9 +16,9 @@ Review costs attention, time and tokens, and a miss costs more the riskier the w
 
 | Level | The review |
 |---|---|
-| `low` | Read the change against the contract. Check that the handoff's evidence came from the handoff commit. Later rounds read only what changed. |
+| `low` | Read the change against the contract. Check that the handoff's evidence came from the handoff commit. Follow [Round scope](#round-scope) on later rounds. |
 | `normal` | As `low`, plus a [task audit](references/task-audit.md), a look at what the change can break beyond its diff, and the cheapest proof re-run yourself. |
-| `high` | As `normal`, plus [lenses](references/lenses.md): fresh reviewers that each read the work for one question. Prove the fact the change's safety rests on by running it. Every remediation round reads the whole change again. |
+| `high` | As `normal`, plus [lenses](references/lenses.md): fresh reviewers that each read the work for one question. Prove the fact the change's safety rests on by running it. Follow [Round scope](#round-scope) on later rounds. |
 
 A [council](references/council.md) is separate from the level. When the task sets `council`, several models from different providers give the verdict, at whatever level the work has.
 
@@ -50,7 +50,7 @@ Apply the floor and signals in [triage](references/triage.md#where-the-level-com
    - [Agent instructions](references/agent-instructions.md) when reviewing skills, prompts, briefs or AGENTS.md files.
    - [Visual review](references/visual.md) when running a Visual lens.
 
-   Round 1 reads the whole change. Later rounds at `low` and `normal` read what changed since the last round, and at `high` the whole change again. Read more when that change reaches into code you approved. A round after a rebase expected is the exception at every level: it checks what the rebase changed, as below.
+   Scope what you read and which new findings you may raise to [Round scope](#round-scope).
 
    Before running checks, inspect their fixture setup for identity and authorization requirements, including Git commits made in disposable repositories. Obtain any required authorization through the applicable workflow. If setup fails, report the failure and what remains unverified; attribute a failure to the change only when the evidence establishes that cause.
 5. **Check how the previous round's findings were settled,** as below.
@@ -58,6 +58,16 @@ Apply the floor and signals in [triage](references/triage.md#where-the-level-com
 7. **Decide** the result and deliver it using the surface reference selected in [step 2](#the-round). For a pull request, verify that the verdict is recorded before merging or handing off a completed round.
 8. **Follow [Merge](#merge)** for an accepted change headed for integration.
 9. **Hand off.**
+
+### Round scope
+
+Reviewers have at most two substantive rounds to find new issues across the entire pull request; after that, review stays on what changed to address findings. Count substantive review rounds—completed rounds whose result is not **Surface rejected**, because a rejected surface was not reviewed—whether logged as `REVIEW ROUND <n>: <result>` on the task or submitted on the review surface. When no round was surface-rejected, this count matches the round number.
+
+- **Full-change rounds:** the first substantive round at every level, and the second substantive round at `high`. Read the whole change against the contract.
+- **Remediation-only rounds:** from the second substantive round onward at `low` and `normal`, and from the third substantive round onward at `high`. Use the last substantive round's reviewed head and open findings as the baseline (skipping any intervening **Surface rejected** round). Check how those open findings were settled, verify required checks and handoff evidence at the current head, and review only what changed since that baseline head to address findings (`git diff <previous-reviewed-head>..<current-head>`, or `git range-diff` after a rebase). Read surrounding unchanged code or prose only as context to verify a remediation change and its callers.
+- **No new findings in unchanged work:** In a remediation-only round, raise new findings only for defects introduced by the remediation diff (including callers or behaviour broken by the remediation) or for an unaddressed part of an earlier finding. Do not hunt for new issues in unchanged parts of the pull request. If you notice a real defect in unchanged work in passing, record a follow-up issue rather than blocking acceptance.
+- **Security and data-loss exception:** The only exception to deferring a new finding in unchanged work during a remediation-only round is an immediate, likely security vulnerability or irreversible data loss (`P0` backed by a concrete failure proof and a realistic path under actual inputs, callers and scale). Contract mismatches, normal logic bugs, missing tests, and speculative or unlikely edge cases in unchanged work do not qualify and go to a follow-up issue.
+- **Rebase rounds:** A round after **Change approved, rebase expected** checks only what the rebase changed at every level, as [Decide](#decide) describes.
 
 ## Findings
 
@@ -79,7 +89,7 @@ P1: <problem>. <fix>.
 - Give the reason when the risk is not obvious from the line. For `P0` and `P1` outside explicit requirements and [maturity](../standards/references/maturity.md#findings-in-0x) immediate-fix exceptions, include the realistic path that makes the failure likely in actual use, not just a test that triggers it.
 - Do not ask for code beyond the minimal change that meets the contract.
 - No praise, no hedging outside a `Q`, no "consider refactoring" without a target.
-- A defect the change introduces, worsens or exposes is a finding about what changed. Other inherited defects go in an issue.
+- A defect the change introduces, worsens or exposes is a finding about what changed. Other inherited defects go in an issue. In a remediation-only round, apply [Round scope](#round-scope) to decide which findings block acceptance and which go to follow-up issues.
 
 ### The previous round
 
@@ -87,18 +97,18 @@ Read each original finding and the executor's reply. Check each part of the find
 
 - **Addressed:** the change is at the current head, and its validation covers the finding.
 - **Rejected:** accept the reasoning when its evidence holds. Otherwise say why the finding stands.
-- **Deferred:** accept it when it names the issue, why the finding is outside this task or why an edge case outside the contract and [maturity](../standards/references/maturity.md#findings-in-0x) immediate-fix exceptions is not proven likely in real use, and the risk that remains. When an executor defers a `P0` or `P1` on likelihood grounds and the finding neither demonstrates a failure of an explicit requirement or maturity immediate-fix exception nor proves a realistic path, downgrade it to `P2` and accept the deferral; otherwise state the requirement, exception or realistic path and keep the finding open. In an epic, also recommend whether the follow-up belongs in the epic or outside it. An escalation decides.
+- **Deferred:** accept it when it names the issue, why the finding is outside this task or why an edge case outside the contract and [maturity](../standards/references/maturity.md#findings-in-0x) immediate-fix exceptions is not proven likely in real use, and the risk that remains. Also accept a deferral of an out-of-scope finding raised in a remediation-only round under [Round scope](#round-scope). When an executor defers a `P0` or `P1` on likelihood grounds and the finding neither demonstrates a failure of an explicit requirement or maturity immediate-fix exception nor proves a realistic path, downgrade it to `P2` and accept the deferral; otherwise state the requirement, exception or realistic path and keep the finding open. In an epic, also recommend whether the follow-up belongs in the epic or outside it. An escalation decides.
 - **Answered:** the answer resolves the question. An answer that exposes a defect becomes a finding.
 
 A fix pushed without a reply is not a reply. Record each verdict in the finding's thread, with the head you checked it at.
 
 ## Decide
 
-- **Accepted:** no P0 or P1 open, every P2 fixed or deferred, every `Q` answered, every soft claim judged met, and the evidence for each Definition of Done line comes from a run at the reviewed head. At `high`, every required lens has returned a result and you checked its leads.
+- **Accepted:** no in-scope P0 or P1 open, every in-scope P2 fixed or deferred, every `Q` answered, every soft claim judged met, and required checks and handoff evidence hold at the reviewed head. In a remediation-only round, follow [Round scope](#round-scope): carry forward earlier judgments on unchanged work (including soft claims and Definition of Done lines untouched by the remediation) and file any non-qualifying late mismatch in unchanged work as a follow-up issue rather than blocking acceptance. At `high`, every required lens has a verified result for the work it covers—either returned in this round or carried forward from an earlier completed lens run for unchanged work—and you checked its leads.
 - **Incomplete:** required [lens work](references/lenses.md#missing-lenses) is the only unmet acceptance condition. Report what the next reviewer needs to complete.
 - **Rejected:** another acceptance condition is unmet. List what blocks.
 - **Change approved, rebase expected:** the work meets the acceptance conditions above, including the required lenses at `high`, and a task ahead has to merge first or the base moved during review. Record the approved base head and the reason the merge waits. The next round, at every level, checks only what the rebase changed (`git range-diff` from the old base to the new) and re-runs the checks at the new head because even a clean rebase can break approved work. At `high`, carry forward lens results for unchanged work and run the relevant lenses on changes the rebase introduced.
-- **Surface rejected:** the surface failed the check in step 2 and you did not review the change. Approve nothing: the next round is a full review.
+- **Surface rejected:** the surface failed the check in step 2 and you did not review the change. Approve nothing: the next round uses the scope set by [Round scope](#round-scope) from the last substantive round's head and open findings.
 
 When the task's `hitl` names someone with the `judge` role, the soft claims they judge are theirs, not yours. Decide everything else. If nothing else blocks, record the result as accepted pending their judgment, and notify them with the surface and the claims to judge. Their verdict completes the acceptance, so do not merge before it.
 

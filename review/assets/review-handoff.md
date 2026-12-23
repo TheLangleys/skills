@@ -16,7 +16,7 @@
 - Deferred findings: {for each, in an epic: into the epic or an issue, and why}
 - Soft claims
   - {Claim}: {met or not, and what you judged it on}
-- Lenses: {lens: what it found, or not run}  <!-- high only -->
+- Lenses: {lens: what it found, carried forward, or not run}  <!-- high only -->
 - Council: {member: verdict, score}  <!-- council only -->
 - Task audit: {flags, or no flags}  <!-- normal and high -->
 - Safety fact: {the fact, and how far you proved it}  <!-- normal and high -->

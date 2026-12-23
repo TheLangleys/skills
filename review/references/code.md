@@ -5,7 +5,7 @@ Read this when the work changes source, tests, scripts, configuration or CI. It 
 ## Read in this order
 
 1. **The contract,** so you know what the change is for before you see how it does it.
-2. **The diff,** whole, at the reviewed head. Note every symbol it adds, changes or removes, and what now behaves differently, including what the diff does not spell out: a default that changed, an error path that moved.
+2. **The diff** selected by [Round scope](../SKILL.md#round-scope) at the reviewed head. Note every symbol it adds, changes or removes, and what now behaves differently, including what the diff does not spell out: a default that changed, an error path that moved.
 3. **The handoff's evidence,** against the Definition of Done: which line each check proves, and whether the run came from the handoff commit. Use [Code evidence](code-evidence.md) when judging or rerunning a check.
 4. **Beyond the diff,** at `normal` and `high`, as below.
 
