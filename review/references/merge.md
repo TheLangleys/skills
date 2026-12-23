@@ -13,7 +13,7 @@ Merge fast-forward only, and do not rebase first: a rebase after acceptance merg
 
 | Gate failed | Result |
 |---|---|
-| 1 | Rejected |
+| 1 | Use the round's result under [Decide](../SKILL.md#decide). |
 | 2 or 4 | Change approved, rebase expected |
 | 3: the branch has commits after the head you reviewed | Rejected, with a finding naming the commits. The next round reviews them. |
 | 5 | Rejected, with a P0 for each value found. Escalate as well. |

@@ -22,7 +22,7 @@ Release every mapper and reducer to `todo`. The reducers' dependencies keep them
 
 ## Dispatching
 
-Dispatch every ready mapper, unless the **Pattern** section limits how many run at once. Mappers are small and alike, so their `complexity` is usually `low`, and the `risk` that sets their reviews often is too.
+Dispatch every ready mapper, unless the **Pattern** section limits how many run at once. Mappers are small and alike, so their `complexity` is usually `low`. Use [review triage](../../review/references/triage.md#before-dispatch) to set the review level for each mapper.
 
 Add this to the [dispatch](dispatch.md) prompt of a reducer:
 

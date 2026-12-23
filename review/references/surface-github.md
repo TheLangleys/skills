@@ -39,7 +39,7 @@ Before submitting `APPROVE`, recheck the live pull request (`gh pr view`) and ba
 
 - **Accepted:** `APPROVE` (including when only non-blocking `P3` findings remain). Submitting `APPROVE` records acceptance on GitHub and clears any earlier `REQUEST_CHANGES` from this reviewer.
 - **Rejected, Surface rejected, or Change approved, rebase expected:** `REQUEST_CHANGES` (the pull request must not merge in this state).
-- **Accepted pending a judge's verdict, or standalone non-blocking comments:** `COMMENT`. Do not submit `APPROVE` before the judge completes the acceptance.
+- **Accepted pending a judge's verdict, incomplete, or standalone non-blocking comments:** `COMMENT`. Keep approval pending until the judge or required independent review completes the acceptance.
 
 An independent reviewer can submit a verdict on a draft pull request. When GitHub refuses a verdict because the reviewer authored the pull request, report it to the dispatcher for an independent reviewer. A comment can record verified findings while the required verdict is outstanding.
 

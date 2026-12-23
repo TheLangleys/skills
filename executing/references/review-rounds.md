@@ -4,11 +4,13 @@
 
 For each GitHub review round, open the [submitted review](../../review/references/surface-github.md#verify-the-submitted-review) from the handoff and verify that it records the round's verdict and reviewed commit. Before handing off or merging an accepted pull request, confirm that the review is `APPROVED` and its commit is the live pull request head.
 
-If the review is missing, dismissed, or records the wrong verdict or commit, send the round back for the reviewer to complete on GitHub. If the pull request head moved after the review, dispatch a new round for the new head.
+When the handoff reports [missing lenses](../../review/references/lenses.md#missing-lenses), verify any submitted findings. Arrange the remaining review at `high` with a reviewer who can run the required lenses before handing off an acceptance.
+
+If the review is missing, was dismissed, or records the wrong verdict or commit, send the round back for the reviewer to complete on GitHub. If the pull request head moved after the review, dispatch a new round for the new head.
 
 ## Triage Review
 
-The reviewer will return the review surface with a result: Accepted or rejected with findings.
+Triage verified findings from the review surface, including findings from an incomplete round.
 
 Do not fix a finding just because it is technically reproducible or carries a high severity label. Weigh each finding against the minimal change that meets the contract and the immediate-fix criteria in the [maturity standard](../../standards/references/maturity.md#findings-in-0x): fix demonstrated failures of explicit requirements or agreed supported paths, [Always hardened](../../standards/references/maturity.md#always-hardened) work, data loss, broken correctness in normal use, and extra edge cases proven likely under real inputs, callers and scale.
 

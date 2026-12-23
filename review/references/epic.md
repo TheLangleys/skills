@@ -11,7 +11,7 @@ Never write to the epic task. Only its holder does. What the orchestrator needs 
 ## Order
 
 - **The merge queue is in the epic task's log.** Read it. Start the final checks, the surface check and the merge gates, only once the merge ahead of yours has landed.
-- **A task that must not merge yet** is approved and rejected as rebase expected, naming the task it waits on: `Rejected: change approved, rebase expected after <task>`. The next round checks only the rebase.
+- **An approved change that waits on another task** uses [Change approved, rebase expected](../SKILL.md#decide). Record `Rejected: change approved, rebase expected after <task>` with the task it waits on. The next round checks only the rebase.
 - **A swarm's drone undoing or duplicating another's work** is rejected with that reason: the swarm's boundaries are not clear, and the orchestrator escalates it.
 - **A race's arms:** a `first pass` arm is reviewed as it finishes, and the first one accepted merges. Arms of a `rank all` or `best-of` race wait for the race's ruling, and the orchestrator queues only the winner.
 

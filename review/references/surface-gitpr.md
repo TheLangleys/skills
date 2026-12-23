@@ -23,6 +23,6 @@ Use `--text-file` for text with backticks or several lines, and `--pr-level` for
 
 - **Accepted:** run `gitpr approve $ID --basis "$SOURCE:$BASE"` (including when only non-blocking `P3` findings remain).
 - **Rejected, Surface rejected, or Change approved, rebase expected:** run `gitpr reject $ID --basis "$SOURCE:$BASE"` (the pull request must not merge in this state).
-- **Accepted pending a judge's verdict:** post the summary with `--pr-level` and do not run `gitpr approve` before the judge completes the acceptance.
+- **Accepted pending a judge's verdict, or incomplete:** post the summary with `--pr-level`. Keep approval pending until the judge or required independent review completes the acceptance.
 
 `approve`, `reject` and `merge` are separate steps. `approve` records the verdict and refuses if either head has moved. `merge` merges the head recorded at approval, so check the base yourself just before it. Leave `--cleanup` off: the executor removes its worktree and branch.

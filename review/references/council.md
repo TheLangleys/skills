@@ -12,6 +12,8 @@ You run the council: you form it, brief it, combine what it returns, and hold th
 
 Give each member the surface and its head, the contract, the level and the [skill](../SKILL.md) to review with, and ask for findings with severity, a verdict, and a score out of 10 when the task asks for scores. Do not give them each other's results.
 
+At `high`, the round owner runs and verifies the [lenses](lenses.md) once for the council. Tell each member that the lens requirement and missing-lens handoff apply to the owner's combined verdict. Ask each member for their judgment of the work.
+
 ## Combine
 
 - **Verify each finding yourself** before it goes on the surface, as you would a lens's. Merge duplicates, and keep the member who raised each.

@@ -12,6 +12,8 @@ Before dispatching a review, verify that required CI has passed at the live head
 
 A reviewer releases the task in `review` with a `REVIEW ROUND` entry that says the result. Rejected, or approved with a rebase expected: send remediation to the executor's session when its turn comes.
 
+When a round is incomplete because lenses are missing, send any open findings to the executor's session for triage. Arrange the remaining review as [Review rounds](../../executing/references/review-rounds.md#check-the-review-result) describes once the executor hands back or when there are no open findings. If no capable reviewer is available, log the hold and let the next eligible child use the slot.
+
 For an accepted review, see [Merge a child](merge-child.md).
 
 To dispatch the next review, use [dispatch](dispatch.md).
