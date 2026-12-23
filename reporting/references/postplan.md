@@ -12,6 +12,8 @@ Read this when you publish a static page or deck to Postplan, or when someone gi
 
 A folder with an `index.html` uploads as a multi-page document, with pages linked by relative paths.
 
+Uploading the same absolute path again on the same machine updates its draft; pass `--new` to publish a separate page.
+
 ## Publish a deck
 
 Check Postplan's account limits as [Publish](#publish) describes.
@@ -24,13 +26,19 @@ Check Postplan's account limits as [Publish](#publish) describes.
    postplan upload ./deck.html --new --description "Delivery brief: session storage spike" --json
    ```
 
-   On later rounds, replace `--new` with `--draft <id>` to update the same URL.
-4. **Confirm publication.** Check that the command succeeded and the JSON receipt says `"ok": true`. Record its `url` and `draftId` with the source path.
+   On later rounds, follow [Update](#update) to update the same URL.
+4. **Confirm publication.** Check that the command succeeded and the JSON receipt says `"ok": true`. Record its `url`, `draftId` and `versionNumber` with the source path, so the next build can name the published version its source contains.
 5. **Verify repository attribution.** Run `postplan list` and check that the draft shows the expected repository. When it shows `no repo` or the wrong one, upload again from the right checkout.
 
 ## Update
 
-Uploading the same absolute path again on the same machine updates the same page. To update from another path or machine, pass `--draft <id>`. Give a page a stable custom URL with `--slug <name>` when the account allows custom URLs. Use `--new` only when the reader wants a separate page. To edit a page you do not have locally, use `postplan download <url> --json`.
+Run `postplan whoami` to confirm the account; if it fails, ask the operator to run `postplan auth login` and check again. Then download the latest draft with `postplan download <id> --json`. Check that the receipt says `"owned": true`: only the owner can update the draft, and a non-owner's suggested upload creates a separate page. When it says `"owned": false`, ask the owner to apply the change. To edit a page directly, edit and validate the file at the receipt's `path`, then run its `uploadCommand` with `--json` appended from the directory where the download ran. It uploads that file against the downloaded version. Give a page a stable custom URL with `--slug <name>` when the account allows custom URLs. Use `--new` only when the reader wants a separate page.
+
+For a deck or page kept as a source file, upload the output with `postplan upload <file> --draft <id> --if-version <number> --json`, using the version last published from that source, not the version of a newer download. If the source's published version is unknown, compare the source with the current draft and reconcile them before using the current version.
+
+If an upload reports a version conflict, keep your edits and download the latest draft. Compare the version you edited with the latest using `postplan diff <id> <edited-version> <latest-version> --json`. When a changed page has `"hunks": null`, download the edited version too with `postplan download <id> --version <edited-version> --json` and compare the downloaded versions with `diff`; large pages, including decks, may have no preview. Reconcile both sets of changes: for a directly edited page, apply them to the newly downloaded file; for a source file, merge them into the source and rebuild when needed. Validate the result and upload it against the latest version. Repeat if another update wins the race.
+
+If the upload reports a temporary rate limit, wait and retry the same command with unchanged input; follow the conflict steps above if a version conflict follows. Confirm the JSON receipt says `"ok": true` and, when content should have changed, `"action": "updated"`; investigate an `"unchanged"` result before reporting the edit as published. After uploading from a source file, record the new `versionNumber` with that source. If the published page was edited directly instead, reconcile those edits into its source before uploading from it again.
 
 ## Read
 

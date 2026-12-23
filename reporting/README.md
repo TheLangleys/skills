@@ -41,6 +41,6 @@ Formats and tools the skill uses, rather than drew on:
 
 | Source | License | Use |
 |---|---|---|
-| [Postplan](https://postplan.dev) CLI, version 0.0.6 | MIT | Publishing and reading pages. |
+| [Postplan](https://postplan.dev) CLI, version 0.0.15 | MIT | Publishing and reading pages. |
 | [reveal.js](https://revealjs.com) 5.1.0, [highlight.js](https://highlightjs.org) 11.11.1 | MIT, BSD-3-Clause | The deck runtime, vendored under `assets/deck`. |
 | [Caddy](https://caddyserver.com) | Apache-2.0 | Serving pages from the workspace. |
