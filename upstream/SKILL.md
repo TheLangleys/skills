@@ -48,7 +48,7 @@ When the operator posts it themselves instead, ask them for the URL of what they
 Add the watch as soon as the item is posted, whoever posted it:
 
 ```sh
-upstream-watch add <issue-or-pull-request-url> --project <absolute path of the project that raised it>
+/workflows/main/bin/upstream-watch add <issue-or-pull-request-url> --project <absolute path of the project that raised it>
 ```
 
 For a comment on an existing issue, a comment URL or the issue's URL both work. `--operator <login>` names the account that posted when it is not the `gh --as-user` login. The watch list is `/workflows/local/upstream-watches.yml`. Commit it and push it to the workspace branch, so the watch survives a rebuilt container. What the watcher notices, and how often it looks, is in its own skill at `/workflows/main/skills/upstream-watch/SKILL.md`.
@@ -68,4 +68,4 @@ The watcher opens or reuses one thread per watched item, titled `Upstream: <owne
 
 A watch ends on its own when its item has been closed and quiet for 14 days. While it is closed, the watcher looks once a day. A reopen or new activity keeps it going.
 
-To stop a watch earlier, run `upstream-watch remove <url>`, then commit and push the watch list. Stop one when the operator asks, or when the conversation has moved to another item: watch that item instead.
+To stop a watch earlier, run `/workflows/main/bin/upstream-watch remove <url>`, then commit and push the watch list. Stop one when the operator asks, or when the conversation has moved to another item: watch that item instead.
