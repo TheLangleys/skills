@@ -28,7 +28,7 @@ ledger acquire gh:pr/wyrd-company/r/12 --instructions "Close PR #12 if it was no
 - **`--verify`** is optional. It exits 0 while the resource exists and 1 once it is gone. `ledger clean` uses it to release what was already removed without running the cleanup. Make any other failure exit with another status, so that an error is never read as "gone".
 - **Processes.** Record the PID when starting the process, or use its exact service identity. Check that the identity still belongs to the process you started before stopping it. A broad command-line pattern can match the cleanup shell because the shell receives the whole command as an argument.
 
-Boat sandboxes record themselves: the `boat` wrapper acquires the sandbox after `boat new` and `boat fork`, and releases it after `boat delete`. The `revyl` wrapper does the same for Macs, as `revyl:computer/<id>`, except a persistent one: record that yourself, as the wrapper's warning says. `workspace-service` acquires `service:<name>` on `up` (with `workspace-service rm --missing-ok <name>` as cleanup and `workspace-service exists <name>` as verify) and releases it on `rm`. Check `ledger list` once after creating one; each wrapper warns rather than fails when it cannot record.
+Boat sandboxes record themselves: the `boat` wrapper acquires the sandbox after `boat new` and `boat fork`, and releases it after `boat delete`. The `revyl` wrapper does the same for Macs, as `revyl:computer/<id>`, except a persistent one: record that yourself, as the wrapper's warning says. `workspace-service` records `service:<name>` on `up` and releases it on `rm`. Check `ledger list` once after creating one; each wrapper warns rather than fails when it cannot record.
 
 ## Hand off
 

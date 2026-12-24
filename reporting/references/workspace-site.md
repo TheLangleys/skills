@@ -5,32 +5,34 @@ Read this when a page needs what Postplan cannot give it: scripts loaded from el
 ## Serve it
 
 1. **Put static files somewhere that outlives the session,** not under `/tmp`, such as the `briefings` folder for the task.
-2. **Choose static Caddy serving or `workspace-service`:**
-   - **Static files (no backing process):** write a fragment at `/etc/caddy/conf.d/<name>.caddy`, named for the report, choosing a subdomain not already in use there:
+2. **Choose a free subdomain** not already declared in any file under `/etc/caddy/conf.d/`. For a backing server, also check `workspace-service list` so `<name>` does not collide with another running service.
+3. **Serve the site:**
+   - **Static files (no backing process):** write a fragment at `/etc/caddy/conf.d/<subdomain>.caddy`:
 
      ```caddy
-     http://<name>.{$HOSTNAME} {
+     http://<subdomain>.{$HOSTNAME} {
          root * /absolute/path/to/site
          file_server
      }
      ```
 
-     Caddy runs under its own top-level s6 service, so static files already outlive your T3 Code thread. Test that the watcher reloaded Caddy:
-
-     ```sh
-     curl -s -o /dev/null -w '%{http_code}\n' -H "Host: <name>.$HOSTNAME" http://127.0.0.1/
-     ```
-
-     Done when it prints `200`. The reload can take a few seconds. Record the fragment in `ledger` so teardown removes it.
-   - **Dev server, preview app, or any backing server process:** run it through `workspace-service` instead of launching it from your T3 Code thread shell. T3 Code terminates a thread's process group when the thread stops, which kills servers started inside the thread; `workspace-service` runs the server under the separate `user-services` s6 supervisor, writes the managed Caddy fragment, checks that the route answers, and records `service:<name>` in `ledger` automatically:
+     Record the fragment with the [`ledger` skill](../../ledger/SKILL.md) right after writing it.
+   - **Dev server, preview app, or any backing server process:** run it through `workspace-service` (see [Web access and user services](../../standards/references/workspace.md#customizing-the-workspace) for why servers cannot run inside a T3 Code thread shell). Choose a free loopback port and pass that same `127.0.0.1` host and port to the command (using strict-port mode where the server has one; `--port` only tells `workspace-service` what to wait on and proxy to):
 
      ```sh
      workspace-service up <name> --cwd /absolute/path/to/app --port <port> --caddy -- <command...>
      ```
 
-     Pass `--subdomain <subname>` when the Caddy subdomain differs from `<name>`, or omit `--caddy` for an internal helper server that Caddy should not expose. Inspect logs with `workspace-service logs <name>`.
-3. **Give the reader the URL** `https://<name>.$HOSTNAME`, with the hostname written out in full. It reaches only people who can reach this workspace's ingress. For anyone else, use [Postplan](postplan.md).
+     Pass `--subdomain <subdomain>` when the Caddy subdomain differs from `<name>`, or omit `--caddy` for an internal helper server that Caddy should not expose. `workspace-service up` writes the managed Caddy fragment and records `service:<name>` in `ledger` once it succeeds. Inspect logs with `workspace-service logs <name>`.
+4. **Check that the route answers with the page you meant to serve.** Caddy's watcher validates the configuration and reloads asynchronously (an invalid fragment leaves the running configuration unchanged), and a dev server can still return `403` (for example Vite host checks) or `500` even after the proxy connects:
+
+   ```sh
+   curl -sS -i -H "Host: <subdomain>.$HOSTNAME" http://127.0.0.1/ | head -n 20
+   ```
+
+   Done when the status line is `200` and the body is the page you meant to serve. The reload can take a few seconds.
+5. **Give the reader the URL** `https://<subdomain>.$HOSTNAME` (the `url=` printed by `workspace-service up`), with the hostname written out in full. It reaches only people who can reach this workspace's ingress. For anyone else, use [Postplan](postplan.md).
 
 ## Clean up
 
-A static fragment or `workspace-service` stays running until removed. Stop and remove a managed service (along with its Caddy fragment and ledger entry) with `workspace-service rm <name>` or `ledger clean`; delete static fragments when the reader no longer needs the page.
+A static fragment stays until removed; a `workspace-service` stays running until removed or until a container rebuild, after which it must be started again with `workspace-service up` or its Caddy fragment deleted. If the reader still needs the page when your thread finishes, hand off its ledger entry before thread teardown ([Hand off](../../ledger/SKILL.md#hand-off)). Once the reader no longer needs the page, remove a managed service (with its Caddy fragment and ledger entry) using `workspace-service rm <name>` or `ledger clean service:<name>`, or delete the static fragment and release its ledger entry.
