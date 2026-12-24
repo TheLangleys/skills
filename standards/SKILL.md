@@ -1,7 +1,7 @@
 ---
 name: standards
 description: >
-  Use when doing or reviewing work that one of our standards covers, to know the rules it is held to. Covers how design documents, documentation for users and developers, and instructions for agents are written, how interfaces are built, what they are built with, how published applications are configured, how much ceremony a change needs at a repository's stage, how dependencies and infrastructure software are evaluated, adopted, pinned, audited, updated and pruned, how Dev Container Features are built, packaged, documented, released and tested across repositories, what every repository holds, and how the workspace environment is configured, including on forks of the workspace repositories. Not for how to do or check the work (`executing`, `review`), or raising an issue or pull request with an outside project (`upstream`).
+  Use when doing or reviewing work that one of our standards covers, to know the rules it is held to. Covers how design documents, documentation for users and developers, and instructions for agents are written, how interfaces are built, what they are built with, how published applications are configured, what released programs need to run on supported operating systems, how much ceremony a change needs at a repository's stage, how dependencies and infrastructure software are evaluated, adopted, pinned, audited, updated and pruned, how Dev Container Features are built, packaged, documented, released and tested across repositories, what every repository holds, and how the workspace environment is configured, including on forks of the workspace repositories. Not for how to do or check the work (`executing`, `review`), or raising an issue or pull request with an outside project (`upstream`).
 ---
 
 A standard is a rule the work is held to. The executor follows it and the reviewer checks it, so both read the same text here instead of each keeping their own copy.
@@ -16,6 +16,7 @@ Read the standard for the work at hand:
 - [Terminal](references/terminal.md) covers building and reviewing command-line tools and terminal interfaces, including help, output, exit codes, prompts and keyboard controls.
 - [Stack](references/stack.md): what a website or a web application is built with, and the template it starts from.
 - [Application configuration](references/configuration.md): how published applications load, name, validate and document runtime configuration: files, environment variables, CLI flags, precedence and secret retrieval.
+- [Released programs](references/released-programs.md) covers building and reviewing releases that run on clean installs of supported operating systems.
 - [Dependencies](references/dependencies.md) covers choosing, vetting, vendoring, forking, pinning, updating, reviewing and pruning dependencies and infrastructure software, and configuring Renovate. Asking their maintainers for a change is in [upstream](../upstream/SKILL.md).
 - [Dependency security](references/dependency-security.md) covers configuring and reviewing release cooldowns, install-script policy, vulnerability and license audits, and their enforcement.
 - [Maturity](references/maturity.md): how much ceremony a change needs at the repository's stage: decision records, migrations, hardening, and the depth of tests and review.

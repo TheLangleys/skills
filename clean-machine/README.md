@@ -1,6 +1,6 @@
 # clean-machine
 
-The skill an agent uses to run a check on a clean, disposable machine: Linux on [Boat](https://boat.dev), macOS on [Revyl](https://revyl.com), or Windows on [Modal](https://modal.com) through `windows-run`. It covers when a clean machine proves more than the workspace or a CI runner can, choosing the system, cost, keeping secrets off the machine, evidence, and deleting every machine it made. It records machines through [ledger](../ledger/SKILL.md). `executing`, `review` and `upstream` point to it from proving work, user-acceptance testing and cleanup.
+The skill an agent uses to run a check on a clean, disposable machine: Linux on [Boat](https://boat.dev), macOS on [Revyl](https://revyl.com), or Windows on [Modal](https://modal.com) through `windows-run`. It covers when a clean machine proves more than the workspace or a CI runner can, choosing the system, cost, keeping secrets off the machine, evidence, and deleting every machine it made. It records machines through [ledger](../ledger/SKILL.md). `executing`, `review`, `standards` and `upstream` point to it from proving work, user-acceptance testing, release checks and cleanup.
 
 The workspace installs the commands and their OpenBao-backed wrappers through `workspace-dotfiles`; see its [Boat](https://github.com/wyrd-company/workspace-dotfiles/blob/main/docs/boat.md), [Revyl](https://github.com/wyrd-company/workspace-dotfiles/blob/main/docs/revyl.md) and [windows-run](https://github.com/wyrd-company/workspace-dotfiles/blob/main/docs/windows-run.md) documents.
 
