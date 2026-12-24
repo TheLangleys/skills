@@ -1,7 +1,7 @@
 ---
 name: ledger
 description: >
-  Use when you create something that has to be removed later (a sandbox, worktree, branch, container, process, deployment or scratch directory), when you hand work and what it holds to another thread or task, or when you clean up after a thread or task. Covers the `ledger` CLI: keys, cleanup commands and instructions, handoff between ledgers, and cleaning up a ledger. Not for running a sandbox (`boat`) or the rest of finishing work (`executing`).
+  Use when you create something that has to be removed later (a sandbox, worktree, branch, container, process, deployment or scratch directory), when you hand work and what it holds to another thread or task, or when you clean up after a thread or task. Covers the `ledger` CLI: keys, cleanup commands and instructions, handoff between ledgers, and cleaning up a ledger. Not for running a sandbox (`clean-machine`) or the rest of finishing work (`executing`).
 ---
 
 Each thread keeps a ledger: a list of everything it acquired, with the command or instructions that remove each one. Whoever cleans up, whether you later, another agent or a person, works from the ledger instead of searching your transcript. `ledger --help` lists the commands; [ledger.md](https://github.com/wyrd-company/workspace-dotfiles/blob/main/docs/ledger.md) in the dotfiles says how it works.
@@ -27,7 +27,7 @@ ledger acquire gh:pr/wyrd-company/r/12 --instructions "Close PR #12 if it was no
 - **`--verify`** is optional. It exits 0 while the resource exists and 1 once it is gone. `ledger clean` uses it to release what was already removed without running the cleanup. Make any other failure exit with another status, so that an error is never read as "gone".
 - **Processes.** Record the PID when starting the process, or use its exact service identity. Check that the identity still belongs to the process you started before stopping it. A broad command-line pattern can match the cleanup shell because the shell receives the whole command as an argument.
 
-Boat sandboxes record themselves: the `boat` wrapper acquires the sandbox after `boat new` and `boat fork`, and releases it after `boat delete`. Check `ledger list` once after creating one; the wrapper warns rather than fails when it cannot record.
+Boat sandboxes record themselves: the `boat` wrapper acquires the sandbox after `boat new` and `boat fork`, and releases it after `boat delete`. The `revyl` wrapper does the same for Macs, as `revyl:computer/<id>`, except a persistent one: record that yourself, as the wrapper's warning says. Check `ledger list` once after creating one; the wrapper warns rather than fails when it cannot record.
 
 ## Hand off
 

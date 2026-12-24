@@ -2,14 +2,14 @@
 
 ## Include the Git history the check reads
 
-If the check uses Git to find tracked files, tags or history, push a bundle of the tested commit. Make it from the clean checkout and place it in the payload directory you will push. Record the SHA alongside the bundle so you can check the checkout on the sandbox.
+If the check uses Git to find tracked files, tags or history, push a bundle of the tested commit. Make it from the clean checkout and place it in the payload directory you will push. Record the SHA alongside the bundle so you can check the checkout on the machine.
 
 ```sh
 git bundle create "$payload/source.bundle" HEAD --tags
 git rev-parse HEAD > "$payload/tested-commit"
 ```
 
-On the sandbox, from the directory containing those files, restore the commit and the tags, then verify the checked-out commit before running the check. Its SHA identifies the tracked tree the check will use.
+On the machine, from the directory containing those files, restore the commit and the tags, then verify the checked-out commit before running the check. Its SHA identifies the tracked tree the check will use.
 
 ```sh
 git init source &&

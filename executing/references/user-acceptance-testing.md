@@ -15,7 +15,7 @@ The user is whoever the work is for, and it is not always a person. Work for age
 
 ## Accept it yourself first
 
-Before any person is asked, run the acceptance yourself, as the user. Follow the user's path and judge the result against the bar. Check the initial state the user encounters. After an action, wait for the promised outcome on the surface the user relies on before you capture it. Fix what fails. A person is asked to accept only work that has passed your own acceptance run and its review. When the user starts from nothing, as with an install or a first run, accept it on a clean machine: a [boat](../../boat/SKILL.md) sandbox.
+Before any person is asked, run the acceptance yourself, as the user. Follow the user's path and judge the result against the bar. Check the initial state the user encounters. After an action, wait for the promised outcome on the surface the user relies on before you capture it. Fix what fails. A person is asked to accept only work that has passed your own acceptance run and its review. When the user starts from nothing, as with an install or a first run, accept it on a [clean machine](../../clean-machine/SKILL.md) with the operating system the work is for.
 
 ## Accept early when you can
 
@@ -31,6 +31,6 @@ A user must not be expected to remember the goal or the work. Give them:
 
 Then let them use it their own way. Do not hand them a script of steps to follow: a user clicking through "this, then this" is following your path, not judging the result.
 
-Set up beforehand everything the acceptance does not cover: prerequisites, data, access, running services. A result a person tries in a browser can run in a [boat](../../boat/SKILL.md) sandbox, on a URL you give them. The exception is when setting up is part of the experience being accepted, such as installing a new service. Then the setup is under test: give the user the instructions a real user would get, step by step, and let them follow those.
+Set up beforehand everything the acceptance does not cover: prerequisites, data, access, running services. A result a person tries in a browser can run on a [clean machine](../../clean-machine/SKILL.md), on a URL you give them. The exception is when setting up is part of the experience being accepted, such as installing a new service. Then the setup is under test: give the user the instructions a real user would get, step by step, and let them follow those.
 
 Put the brief and its evidence on the review surface (on a GitHub pull request, publish substantial briefs or visual proof with the [pr-artifact skill](../../pr-artifact/SKILL.md)), and notify the user that it is waiting for them: on a task, the people its `hitl` names with `accept`.

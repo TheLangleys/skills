@@ -56,7 +56,7 @@ Commit when a small, logical step is complete. Use the conventional commit forma
 
 Keep scratch outside Git worktrees, even in ignored directories. Use `mktemp /tmp/agent.XXXXXXXX` for a scratch file or `mktemp -d /tmp/agent.XXXXXXXX` for a directory. Before a run that will produce large disposable output, check available space on the filesystem it will use. Give the output its own scratch directory on a filesystem with room, separate from evidence the reviewer needs to keep. A later cleanup can remove the scratch and the worktree without guessing what must survive.
 
-Record each resource you create in your thread's [ledger](../ledger/SKILL.md) as soon as it exists, with the command that removes it: temp files and folders, Docker artifacts, VMs and [boat](../boat/SKILL.md) sandboxes, running processes, worktrees and branches, threads you launched. When the work has a task, also log to the task what you provisioned.
+Record each resource you create in your thread's [ledger](../ledger/SKILL.md) as soon as it exists, with the command that removes it: temp files and folders, Docker artifacts, VMs and [clean machines](../clean-machine/SKILL.md), running processes, worktrees and branches, threads you launched. When the work has a task, also log to the task what you provisioned.
 
 ## When to decide and when to ask
 
@@ -116,7 +116,7 @@ Record progress as it happens, as units land, at these levels:
 Before starting a unit or a task, ask: "How will I prove this worked?" Then verify the real thing directly. Do not infer from proxies, self-reports, or "it compiles".
 
 - Use the result the way its user will, as close to their experience as you can get.
-- When the claim is about a fresh machine (an install, setup steps, a clean clone), or the check would change this workspace, prove it in a disposable [boat](../boat/SKILL.md) sandbox. When a check could reach shared state, verify its effective destinations and isolation from inside the run before it exercises that path.
+- When the claim is about a fresh machine (an install, setup steps, a clean clone), or the check would change this workspace, prove it on a [clean machine](../clean-machine/SKILL.md) with the operating system the claim is about. When a check could reach shared state, verify its effective destinations and isolation from inside the run before it exercises that path.
 - Read the actual value from its source. When you claim a write took effect, read the result back or use it in the next operation that depends on it. When verification fails, check that you observed the right thing before blaming the system.
 - Take each result from the run that produced it, at the commit you are handing over. A skipped check is not a pass, and a run that went quiet has not finished. If a check cannot run, record what you tried and what remains unverified.
 - Start anything you build that reports an outcome in a failed state. Report a pass only when its completion marker is reached. Check that the setup reaches the intended target. When a check expects a refusal, assert the expected failure at that target. A crash or an empty run cannot pass.
