@@ -50,11 +50,68 @@ Service Features assume an s6-overlay 3 base image with `/init` as PID 1 and `"o
 - **Launcher and service layout.** Place the generated launcher script at `/usr/local/bin/<feature>-service` (mode `0755`). Define the native s6-rc service under `/etc/s6-overlay/s6-rc.d/<feature>` with `type` set to `longrun` (or `oneshot` with an `up` script for startup-only tasks), a dependency on `base` in `dependencies.d/base` (unless intentionally earlier), and registration in `/etc/s6-overlay/user-bundles.d/user/contents.d/<feature>`.
 - **Conditional `ansible-setup` dependency.** For every service Feature other than the Ansible Feature itself (which owns the `ansible-setup` oneshot), `install.sh` creates `/etc/s6-overlay/s6-rc.d/<feature>/dependencies.d/ansible-setup` if and only if `/etc/s6-overlay/s6-rc.d/ansible-setup` already exists. The consuming Feature owns this edge: when Ansible is present, the service waits for `ansible-setup` to succeed and does not start if it fails; when Ansible is absent, startup is unchanged.
 - **Readiness and health.** Use s6 `notification-fd` when dependent s6 services must wait for readiness. For readiness that governs Docker container health without blocking sibling services, install an executable `data/healthcheck` (mode `0755`) in the service directory that exits `0` when ready.
-- **Full user environment and UID remapping.** Start the s6 `run` script with `#!/command/with-contenv bash` and drop privileges with `exec s6-setuidgid <user> env HOME=<home> USER=<user> /usr/local/bin/<feature>-service` so supervised services receive the container environment along with the user's Git, SSH and tools. When a Feature creates user-owned directories outside `$HOME`, record the service user's install-time UID and GID in `run` and reconcile ownership before `s6-setuidgid` because the Dev Container CLI's `updateRemoteUserUID` updates only `$HOME`: in shared or bind-mounted directories (such as `/etc/<feature>/conf.d`), run two independent passes — update only the owner (`chown -h <new_uid>`) on entries matching the install-time UID, and update only the group (`chgrp -h <new_gid>`) on entries matching the install-time GID — so foreign-owned and mixed-ownership files never change an unrelated owner or group; reconcile all entries only in Feature-exclusive data directories (such as `/var/lib/<feature>`). Use `-xdev` and `chown -h`/`chgrp -h` so symlinks are not followed and other mounts are not crossed.
 - **Command-line flags override environment variables.** Pass Feature-managed settings (bind address, port, config paths, watcher settings) as command-line flags in `/usr/local/bin/<feature>-service`, and unset any tool environment variables that would add to or override those managed settings while leaving unrelated user environment variables intact.
 - **Caddy cooperation.** Features are cooperative by default. When `dnsName` is set, write `/etc/caddy/conf.d/<feature>.caddy` (mode `0644`) reverse-proxying `127.0.0.1:<port>` (Caddy proxies only over loopback) and write the hostname to `/etc/caddy/required-hosts.d/<feature>.host` (mode `0644`) so Caddy waits for DNS readiness before starting or reloading.
 - **Modular hot-reloaded configuration.** A service that accepts modular configuration loads it from `/etc/<feature>/conf.d` and applies added, changed and removed files without restarting the service. Use the tool's native configuration watcher when available; otherwise supervise a companion s6 watcher service. A file that fails validation or loading must leave the previous active configuration running. Match directory write permissions to execution risk: if a config file can run commands as the service user, only that user and `root` may write `/etc/<feature>/conf.d`.
 - **Secrets via `bao-secret`.** Never write secrets to disk or put secret values in process environment variables, environment files or command-line arguments, including values fetched at service launch (see [Workspace secrets](workspace.md#secrets) and [Application configuration secrets](configuration.md#secrets)). Services fetch secrets on demand through the base image's `/usr/local/bin/bao-secret` (`get <mount>/<path>/<field>` or a protocol adapter such as `bao-secret vector`), which connects to OpenBao at `BAO_ADDR` or `VAULT_ADDR` with no token because the socket authenticates the caller. When the tool supports a secret-command backend, wire `bao-secret` into its managed configuration and ensure a missing or unreadable secret fails the configuration that uses it. Do not add new integrations with the deprecated OpenBao Agent `/run/openbao/secrets/<feature>.env` files.
+
+### Root in service scripts
+
+What `root` does in a service script must not depend on an environment, a path or a file that the service user, or any other non-root account, controls. That includes a container `PATH` that lists a user's directory, a `BASH_ENV` that names a user's file, and a link in `/usr/local/bin` that points into a home directory.
+
+- **Start clean.** Every script that `root` runs for a service (`run`, `finish`, the script an `up` file calls, `data/healthcheck`, and the launcher of a `root` service) starts with `#!/bin/bash -p` and sets `export PATH=/command:/usr/sbin:/usr/bin:/sbin:/bin`. s6-overlay starts `run` with a clean environment unless the container sets `S6_KEEP_ENV=1`, and Docker's health check runs `data/healthcheck` with the container environment. `-p` and the fixed `PATH` keep `BASH_ENV` and command lookup out in both cases, but not loader variables such as `LD_PRELOAD`, which take effect before the script's first line. The scripts cannot defend against those: the image and the container configuration that set the starting environment are trusted, and no loader variable in them may name anything a non-root account can write.
+- **A service with a non-root account** loads the container environment, with the user's Git, SSH and tools, only after it has left `root`:
+
+  ```bash
+  #!/bin/bash -p
+  set -euo pipefail
+  service_path=$PATH
+  export PATH=/command:/usr/sbin:/usr/bin:/sbin:/bin
+  # work that needs root
+  # with-contenv reloads nothing under S6_KEEP_ENV=1, so give the service its PATH back
+  [ "${S6_KEEP_ENV:-}" != 1 ] || PATH=$service_path
+  exec /command/s6-setuidgid <user> /command/with-contenv env HOME=<home> USER=<user> /usr/local/bin/<feature>-service
+  ```
+
+- **A service that runs as `root`,** whether it has to or `serviceUser` resolved to `root`, has no account to switch to, so it never loads the container environment: no `with-contenv`, no `s6-envdir`, nothing sourced. `run` takes each variable the service needs from `/run/s6/container_environment/<NAME>`, or from its own environment when that file is absent (`S6_KEEP_ENV=1`). It reads the value as data, checks it as it would an option, refusing one that makes `root` run or load what a non-root account can write, and passes on only those variables: `exec env -i PATH="$PATH" HOME=/root <NAME>="$value" /usr/local/bin/<feature>-service`.
+
+### Ownership after UID remapping
+
+The Dev Container CLI's `updateRemoteUserUID` updates only `$HOME`. When a Feature creates user-owned directories elsewhere, `run` records the service user's install-time UID and GID and repairs ownership before `s6-setuidgid`. Only `root` may write the parents of such a directory.
+
+A directory that belongs to one Feature alone, such as `/var/lib/<feature>`, is repaired when the directory itself has the wrong owner. `root` locks it, repairs what is inside and hands it over last, so under `set -e` a repair that fails runs again at the next start:
+
+```bash
+dir=/var/lib/<feature>
+owner="$(id -u <user>):$(id -g <user>)"
+if [ "$(stat -c %u:%g "$dir")" != "$owner" ]; then
+    awk -v d="$dir/" 'index($5, d) == 1 { m = 1 } END { exit m }' /proc/self/mountinfo
+    chown root:root "$dir"
+    chmod 0700 "$dir"
+    find "$dir" -xdev -mindepth 1 -depth -execdir chown -h "$owner" {} +
+    chmod <installed-mode> "$dir"
+    chown "$owner" "$dir"
+fi
+```
+
+A shared or bind-mounted directory, such as `/etc/<feature>/conf.d`, cannot be locked. Two independent passes match the install-time IDs, so foreign-owned and mixed-ownership files never change an unrelated owner or group:
+
+```bash
+dir=/etc/<feature>/conf.d
+uid="$(id -u <user>)"
+gid="$(id -g <user>)"
+if [ "$gid" != <install-gid> ] || [ "$uid" != <install-uid> ]; then
+    awk -v d="$dir/" 'index($5, d) == 1 { m = 1 } END { exit m }' /proc/self/mountinfo
+fi
+[ "$gid" = <install-gid> ] || find "$dir" -xdev -depth -gid <install-gid> -execdir chgrp -h "$gid" {} +
+[ "$uid" = <install-uid> ] || find "$dir" -xdev -depth -uid <install-uid> -execdir chown -h "$uid" {} +
+```
+
+Neither repair supports a mount inside the directory: `-xdev` still changes the mount point of another filesystem and walks into a bind mount of the same one. The `awk` line in each example stops the script under `set -e` when there is one. The directory itself may be a mount.
+
+Keep every part of these passes. `-execdir` runs the command from the directory `find` holds open, so swapping a parent for a link redirects nothing, where `-exec` follows the link. `-h` changes a link and not its target. `-depth`, with the group pass first, gives the new UID a `0755` directory only after its entries are done. A pass whose ID did not change has nothing to repair.
+
+Neither repair is free of races. `find` tests a name and `chown` or `chgrp` changes it later, and an account that can write that name's directory in between can put another file there: in a shared directory through group or world write or an unchanged owner, in a locked one through a directory it already holds open. A symbolic link changes only itself, but a hard link changes its target. `fs.protected_hardlinks=1`, the usual default and a host kernel setting that a Feature cannot set, checks only when a link is made: an account can then link only a file it owns or can already read and write. A link that already exists stays, whatever owner or mode its target gets later. A file moved in from a directory the account already writes changes too. Keep nothing that `root` trusts where the service user can write or move it.
 
 ## State and mounts
 
@@ -78,6 +135,7 @@ Service Features assume an s6-overlay 3 base image with `/init` as PID 1 and `"o
 
 - **Use safe test values.** Use `example.test` domains and `sample-` prefixed values in all tests and examples.
 - **Autogenerated and scenario tests.** Provide `test.sh` for the default autogenerated scenario plus `scenarios.json` and named scenario scripts for non-default options (pinned versions, custom users, Caddy integration, optional modes). Match base images to Feature kind: test CLI Features on both a plain Debian image and a Microsoft Dev Container base image; test SDK Features on both a plain Debian image and the s6-overlay base image (enabling optional heavy components such as Android SDK on the s6-overlay base where applicable); and test service Features on the s6-overlay base image.
-- **Service runtime acceptance.** For every service Feature, add a `runtime.Dockerfile` and runtime test script that boots a container under `/init` and asserts: the supervised process runs as the resolved `serviceUser` (or the documented fixed account for services without `serviceUser`); the process receives `HOME`, `USER` and container environment variables; managed CLI flags override conflicting tool environment variables; and invalid options are rejected at install time. For Features that create user-owned directories outside `$HOME`, also test UID/GID remapping and assert that Feature-owned entries update while foreign-owned and mixed-ownership entries (such as a file owned by another user sharing the service group) keep their non-matching owner or group in shared directories. For Caddy-integrated Features, verify the `.caddy` and `.host` fragments and proxied access; for `conf.d` hot-reloading Features, verify add, change, remove and invalid-file preservation.
+- **Service runtime acceptance.** For every service Feature, add a `runtime.Dockerfile` and runtime test script that boots a container under `/init` and asserts: the supervised process runs as the resolved `serviceUser` (or the documented fixed account for services without `serviceUser`); a service with a non-root account receives `HOME`, `USER` and the container environment variables, with the container's `PATH` entries both with and without `S6_KEEP_ENV=1`, and a `root` service only the variables it names; managed CLI flags override conflicting tool environment variables; and invalid options are rejected at install time. For Features that create user-owned directories outside `$HOME`, also test UID/GID remapping and assert that Feature-owned entries update while foreign-owned and mixed-ownership entries (such as a file owned by another user sharing the service group) keep their non-matching owner or group in shared directories. For Caddy-integrated Features, verify the `.caddy` and `.host` fragments and proxied access; for `conf.d` hot-reloading Features, verify add, change, remove and invalid-file preservation.
+- **Root isolation.** Boot every service Feature with `containerEnv` that puts a directory a non-root account can write first on `PATH` and points `BASH_ENV` at a file of that account, and plant there each command that the Feature's `root` scripts call by name. After checking that a planted command records itself when the account runs it, assert that the Feature's scripts run no planted command and no `BASH_ENV` file as `root`: at startup, during the ownership repair after UID remapping, in `finish` when the Feature has one (stop the service through s6 and check that it ran), and in `data/healthcheck`, each entered the way s6 and Docker's health check start it, both with and without `S6_KEEP_ENV=1`.
 - **Ansible startup dependency proof.** Test every service Feature that consumes `ansible-setup` (all service Features except the Ansible Feature itself) both with and without a fixture `ansible-setup` s6-rc oneshot, proving: `installsAfter` lists the Ansible Feature; only the expected service(s) gain `dependencies.d/ansible-setup`; `s6-rc-compile` compiles both service trees; the service waits for a succeeding oneshot, never starts after a failing oneshot, and starts normally when the oneshot is absent.
 - **Unrestricted `sudo` check.** Every test that builds a container image must verify that no non-root user can run an arbitrary command, shell or interpreter as any user or group through `sudo` (probing `sudo -n -l -U <user>` against every non-root user with sudo grants).
