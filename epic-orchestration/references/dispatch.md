@@ -25,7 +25,7 @@ Merge on acceptance: <yes, as the Authority section delegates | no: accept and h
 Surfaces in play: <for parallel siblings: what else is being touched, and by which task>
 ```
 
-For every review dispatch, including follow-up rounds, tell the reviewer to read and follow [review](../../review/SKILL.md) at the level triage set or higher, submit the verdict on the review surface, and include the submitted review's URL in the handoff for a GitHub pull request. Authorize fresh, read-only [lens reviewers](../../review/references/lenses.md) whenever the round runs at or rises to `high`.
+For every review dispatch, including follow-up rounds, tell the reviewer to read and follow [review](../../review/SKILL.md) at the level triage set or higher, submit the verdict on the review surface, and include the submitted review's URL in the handoff for a GitHub pull request. Authorize fresh, read-only [lens reviewers](../../review/references/lenses.md) whenever the round runs at or rises to `high`. After a rejection on GitHub, dispatch the follow-up round to a reviewer that posts under the identity whose changes request is open, and name that identity.
 
 Tell each child to stop unneeded running resources at handoff and transfer the remaining epic-owned resources to the epic's [ledger](../../ledger/SKILL.md). Record the child's thread link on the epic task when you dispatch.
 
