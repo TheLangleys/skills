@@ -5,7 +5,7 @@ Read this when a page needs what Postplan cannot give it: scripts loaded from el
 ## Serve it
 
 1. **Put static files somewhere that outlives the session,** not under `/tmp`, such as the `briefings` folder for the task.
-2. **Choose a free subdomain** not already declared in any file under `/etc/caddy/conf.d/`. For a backing server, also check `workspace-service list` so `<name>` does not collide with another running service.
+2. **Choose a free subdomain** not already declared in any file under `/etc/caddy/conf.d/`. For a backing server, also check `workspace-service list` so `<name>` does not collide with an existing service.
 3. **Serve the site:**
    - **Static files (no backing process):** write a fragment at `/etc/caddy/conf.d/<subdomain>.caddy`:
 
@@ -35,4 +35,4 @@ Read this when a page needs what Postplan cannot give it: scripts loaded from el
 
 ## Clean up
 
-A static fragment stays until removed; a `workspace-service` stays running until removed or until a container rebuild, after which it must be started again with `workspace-service up` or its Caddy fragment deleted. If the reader still needs the page when your thread finishes, hand off its ledger entry before thread teardown ([Hand off](../../ledger/SKILL.md#hand-off)). Once the reader no longer needs the page, remove a managed service (with its Caddy fragment and ledger entry) using `workspace-service rm <name>` or `ledger clean service:<name>`, or delete the static fragment and release its ledger entry.
+A static fragment stays until removed; a `workspace-service` stays running until removed or until a container rebuild, after which it must be started again with `workspace-service up` or its Caddy fragment deleted. If the reader still needs the page when your thread finishes, hand off its ledger entry before thread teardown ([Hand off](../../ledger/SKILL.md#hand-off)). Once the reader no longer needs the page, remove a managed service (with its Caddy fragment and ledger entry) using `workspace-service rm <name>` or `ledger clean service:<name>`, or remove a static fragment through `ledger clean file:/etc/caddy/conf.d/<subdomain>.caddy`.
