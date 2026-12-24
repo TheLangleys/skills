@@ -54,9 +54,9 @@ Commit when a small, logical step is complete. Use the conventional commit forma
 
 ## Keep track of resources
 
-Keep scratch outside Git worktrees, even in ignored directories. Use `mktemp /tmp/agent.XXXXXXXX` for a scratch file or `mktemp -d /tmp/agent.XXXXXXXX` for a directory. Before a run that will produce large disposable output, check available space on the filesystem it will use. Give the output its own scratch directory on a filesystem with room, separate from evidence the reviewer needs to keep. A later cleanup can remove the scratch and the worktree without guessing what must survive.
+Keep scratch outside Git worktrees, even in ignored directories. Create scratch directories with `ledger scratch` and scratch files with `ledger scratch --file`, which create `/tmp/agent.XXXXXXXX` and record it in the thread's [ledger](../ledger/SKILL.md) automatically. Before a run that will produce large disposable output, check available space on the filesystem it will use, and pass `--dir <parent>` to `ledger scratch` when another filesystem has room, separate from evidence the reviewer needs to keep. A later cleanup can remove the scratch and the worktree without guessing what must survive.
 
-Record each resource you create in your thread's [ledger](../ledger/SKILL.md) as soon as it exists, with the command that removes it: temp files and folders, Docker artifacts, VMs and [clean machines](../clean-machine/SKILL.md), running processes, worktrees and branches, threads you launched. When the work has a task, also log to the task what you provisioned.
+Record every other resource you create in your thread's [ledger](../ledger/SKILL.md) as soon as it exists, with the command that removes it: Docker artifacts, VMs and [clean machines](../clean-machine/SKILL.md), running processes, worktrees and branches, threads you launched. When the work has a task, also log to the task what you provisioned.
 
 ## When to decide and when to ask
 
@@ -210,7 +210,7 @@ When a pull request closes while you are working, a review ends the work, or you
 
 When available, check your plan/todo/task built-in tool for outstanding items.
 
-Clean up what you provisioned, as [ledger](../ledger/SKILL.md#clean-up) says. Hand off what other work still needs, clean up the rest, and settle the threads you launched. Inspect the evidence paths the handoff still links. Remove your reproducible output from them and verify who owns the evidence that remains. Your ledger is empty when you are done.
+Clean up what you provisioned through `ledger clean`, as [ledger](../ledger/SKILL.md#clean-up) says, rather than deleting tracked scratch paths or worktrees with ad-hoc `rm` commands. Hand off what other work still needs, clean up the rest, and settle the threads you launched. Inspect the evidence paths the handoff still links. Remove your reproducible output from them and verify who owns the evidence that remains. Your ledger is empty when you are done.
 
 If it is needed beyond your work, it probably should be checked in or documented and provisioned as part of our workspace definition through a raised PR.
 

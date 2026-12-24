@@ -1,7 +1,7 @@
 ---
 name: ledger
 description: >
-  Use when you create something that has to be removed later (a sandbox, worktree, branch, container, process, deployment or scratch directory), when you hand work and what it holds to another thread or task, or when you clean up after a thread or task. Covers the `ledger` CLI: keys, cleanup commands and instructions, handoff between ledgers, and cleaning up a ledger. Not for running a sandbox (`clean-machine`) or the rest of finishing work (`executing`).
+  Use when you create something that has to be removed later (a sandbox, worktree, branch, container, process, deployment or scratch directory), when you hand work and what it holds to another thread or task, or when you clean up after a thread or task. Covers the `ledger` CLI: keys, scratch paths, cleanup commands and instructions, handoff between ledgers, and cleaning up a ledger. Not for running a sandbox (`clean-machine`) or the rest of finishing work (`executing`).
 ---
 
 Each thread keeps a ledger: a list of everything it acquired, with the command or instructions that remove each one. Whoever cleans up, whether you later, another agent or a person, works from the ledger instead of searching your transcript. `ledger --help` lists the commands; [ledger.md](https://github.com/wyrd-company/workspace-dotfiles/blob/main/docs/ledger.md) in the dotfiles says how it works.
@@ -21,7 +21,8 @@ ledger acquire worktree:/workspace/r/worktrees/x \
 ledger acquire gh:pr/wyrd-company/r/12 --instructions "Close PR #12 if it was not merged, then delete branch feat-x"
 ```
 
-- **Key.** `kind:name`, naming the resource itself, so that every ledger names it the same way: `boat:sandbox/<id>`, `worktree:<path>`, `branch:<repo-path>/<branch>`, `gh:branch/<owner>/<repo>/<branch>`, `docker:container/<name>`, `process:<pid>`, `dir:<path>`, `thread:<id>`. No whitespace or `@`, and case is ignored.
+- **Key.** `kind:name`, naming the resource itself, so that every ledger names it the same way: `boat:sandbox/<id>`, `worktree:<path>`, `branch:<repo-path>/<branch>`, `gh:branch/<owner>/<repo>/<branch>`, `docker:container/<name>`, `process:<pid>`, `dir:<path>`, `file:<path>`, `thread:<id>`. No whitespace or `@`, and case is ignored.
+- **Scratch.** Create scratch directories with `ledger scratch`, scratch files with `ledger scratch --file`, and scratch on another filesystem with `ledger scratch --dir <parent>` instead of calling `mktemp` by hand. `ledger scratch` prints the absolute path and records `dir:<path>` or `file:<path>` with a literal cleanup command and verify check, so cleanup never depends on shell variables or reading paths back from temp files.
 - **`--cleanup`** is one shell command that removes the resource completely, with absolute paths and explicit ids, because it runs later from any directory. It must be safe to run twice: a resource handed off halfway can end up in two ledgers. Give `--cleanup` whenever a command can do the job.
 - **`--instructions`** replaces `--cleanup` when removing the resource needs judgement or a person: closing an unmerged pull request, deleting data someone may still want.
 - **`--verify`** is optional. It exits 0 while the resource exists and 1 once it is gone. `ledger clean` uses it to release what was already removed without running the cleanup. Make any other failure exit with another status, so that an error is never read as "gone".
@@ -41,7 +42,11 @@ Hand off to the thread or task that will use it next, and when nothing will, to 
 
 ## Clean up
 
+Remove tracked files, directories, worktrees, and branches through `ledger clean` rather than running ad-hoc `rm` or `rmdir` commands (wrappers that release their own ledger entries, such as `boat delete` and `revyl computer stop`, may be called directly or through `ledger clean`). Run `ledger clean` in its own shell command, never chained with `rm`, `rmdir`, `bash -c`, or multi-step shell scripts: harness removal safety checks evaluate the entire command string and deny the whole call when any part uses an unguarded variable, command substitution, glob after `cd`, or inline shell script.
+
 Use `ledger release <key>` after confirming a resource is gone. To remove a specific resource, preview with `ledger clean --dry-run <key>` and run `ledger clean <key>`. When resources depend on each other, make one cleanup call per key in the order the resources can be removed. For a checked-out branch, follow [Removing a worktree and its branch](references/worktree-cleanup.md).
+
+When a direct `rm` or `rmdir` is required for an untracked path, pass literal absolute paths (or guard a variable as `"${VAR:?}"`) instead of unguarded variables, command substitutions such as `$(cat ...)`, or `cd <dir> && rm *`. When a harness removal check denies a command because of a variable, substitution, or glob, resolve the path first and retry with the literal path rather than abandoning the cleanup as a `BY HAND` ledger entry.
 
 With no keys, `ledger clean` tears down the entire selected ledger. Use it when every entry is in scope for teardown and the thread is settled or the task is closed.
 

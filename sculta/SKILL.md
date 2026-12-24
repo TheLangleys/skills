@@ -16,7 +16,7 @@ The package's own skill, `$(npm root -g)/sculta-3d/SKILL.md`, has worked recipes
 
 ## Model
 
-1. Write the script to a `.sculta` file in a scratch directory (`mktemp -d /tmp/agent.XXXXXXXX`) and record the directory in your ledger. The script is the model's source: deliver it with the mesh, and commit it beside the mesh when the mesh goes into a repository.
+1. Write the script to a `.sculta` file in a scratch directory created with `ledger scratch`, which records the directory in your [ledger](../ledger/SKILL.md). The script is the model's source: deliver it with the mesh, and commit it beside the mesh when the mesh goes into a repository.
 2. Set the unit on the script's first line: `units("mm")` for anything printed or measured, and the default, metres, for web and game assets.
 3. Write the whole part or assembly in one script and evaluate it in one call:
 
