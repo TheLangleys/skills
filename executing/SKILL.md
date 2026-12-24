@@ -65,7 +65,7 @@ The default is to proceed. People supervise asynchronously, most work is reversi
 Bring a human in when:
 
 - **They asked to be.** The task, the issue or the operator said to check in at this point, or reserved this decision.
-- **It cannot be undone.** Deleting data, force-pushing, releasing, publishing, sending messages outside the company, spending money.
+- **It cannot be undone.** Deleting data, force-pushing outside [Updating a pushed pull request branch](#updating-a-pushed-pull-request-branch), releasing, publishing, sending messages outside the company, spending money.
 - **It needs something only they have.** Credentials, access, or an account you were not given. Do not look for another way in.
 - **It changes the goal.** Product direction and the definition of done come from the people who own them. How to get there is yours.
 - **The repository's stage reserves it.** The [maturity standard](../standards/references/maturity.md) says, for the repository's stage, which migrations, hardening and testing decisions are the operator's, and how much ceremony a change needs.
@@ -79,6 +79,24 @@ When you do ask, make the question cheap to answer:
 - Test any claim the question rests on first, and quote the result. The answer will be built on the claim, so an untested claim becomes the contract.
 - Trace each option through every rule and document it touches, found by search and not from memory, and state what each option changes. A person can only rule on the consequences you show.
 - Give your recommendation.
+
+### Updating a pushed pull request branch
+
+You may update a pushed pull request branch with an explicit leased push without asking the operator when all of these hold:
+
+- **The pull request is still open, unapproved and targets a repository your organization owns.** Before rewriting, capture the known owned tip (`<expected-oid>`) and verify via a paginated GraphQL query on the pull request that `state` is `OPEN`, `headRefOid` equals `<expected-oid>` and no entry in `latestOpinionatedReviews` has state `APPROVED` (do not rely on `gh pr view --json latestReviews`, which drops to `COMMENTED` after thread replies). Run that same live check again just before pushing so a late merge, close or approval stops the push. If it was merged or closed, do not push; follow [Closing and merging](references/closing-and-merging.md#when-the-review-closes-without-you).
+- **You created and still control the branch.** It is a single-purpose pull request branch that you created for this agent-opened pull request—not a branch created by a person, nor a default, target, epic, release or shared branch—and it carries no commits pushed by someone else.
+- **Rewriting pushed history is called for before review or for a rebase.** Use it after rebasing onto a moved target branch (including after **Change approved, rebase expected**) or when cleaning up commits before the first review. During active remediation rounds, prefer adding normal commits when no rebase is needed so reviewers can diff round to round cleanly. Never push to or rewrite the branch between approval and merge ([Closing and merging](references/closing-and-merging.md#merge)).
+
+Push the single destination ref on the pull request's head remote with a nonempty explicit lease pinned to that verified tip:
+
+```bash
+git push --no-follow-tags --force-with-lease="refs/heads/<pr-branch>:<expected-oid>" <remote> "HEAD:refs/heads/<pr-branch>"
+```
+
+Never pass plain `--force`, `-f`, an implicit lease without `:<expected-oid>`, or an empty `<expected-oid>`. Specifying `<remote>`, `--no-follow-tags` and one `HEAD:refs/heads/<pr-branch>` refspec keeps Git's `push.default` and `push.followTags` from updating other branches or publishing tags, and pinning a nonempty `<expected-oid>` ensures Git refuses the push if the branch was deleted (even after another worktree runs `git fetch --prune`) or moved to any other commit. If Git rejects the lease, stop and inspect what moved on the remote rather than overriding it.
+
+When a pull request targets an outside repository—even if its head branch lives in an organization-owned fork—bring the operator in before rewriting pushed history and follow the upstream project's convention ([repository standard](../standards/references/repository.md#forks)).
 
 ## Being blocked
 
@@ -142,7 +160,7 @@ If the task and/or issue already exists, update dependencies as appropriate and 
 
 Every Definition of Done element is met and no decision the work depends on is open at the commit you will be delivering.
 
-Check to see if the target branch moved. If it has, rebase now and correct any merge conflicts.
+Check to see if the target branch moved. If it has, rebase now and correct any merge conflicts; when the branch is already pushed for an open pull request, update it under [Updating a pushed pull request branch](#updating-a-pushed-pull-request-branch).
 
 ### Review your own work, then run the expensive checks
 
